@@ -1,0 +1,206 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    tools:context=".features.ui.fragment.SplashFragment">
+
+    <ImageView
+        android:layout_marginTop="@dimen/_70sdp"
+        android:id="@+id/imageView"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:src="@drawable/splash_icon"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <TextView
+        android:id="@+id/title"
+        android:textColor="@color/onBackground"
+        android:text="@string/z_packages"
+        android:fontFamily="@font/segoe_bold"
+        android:textSize="@dimen/_25ssp"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/imageView" />
+
+    <LinearLayout
+        android:id="@+id/linear1"
+        app:layout_constraintTop_toBottomOf="@id/title"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        android:orientation="horizontal"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content">
+
+        <TextView
+            android:textColor="@color/text_color"
+            android:fontFamily="@font/segoe_semibold"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/call"/>
+
+        <View
+            android:layout_marginHorizontal="@dimen/_5sdp"
+            android:layout_gravity="center"
+            android:layout_width="@dimen/_5sdp"
+            android:layout_height="@dimen/_5sdp"
+            android:background="@drawable/view_background"/>
+        <TextView
+            android:textColor="@color/text_color"
+            android:fontFamily="@font/segoe_semibold"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/sms"/>
+
+        <View
+            android:layout_marginHorizontal="@dimen/_5sdp"
+            android:layout_gravity="center"
+            android:layout_width="@dimen/_5sdp"
+            android:layout_height="@dimen/_5sdp"
+            android:background="@drawable/view_background"/>
+
+        <TextView
+            android:textColor="@color/text_color"
+            android:fontFamily="@font/segoe_semibold"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/internet"/>
+
+    </LinearLayout>
+    <LinearLayout
+        android:id="@+id/linear2"
+        android:layout_marginVertical="@dimen/_10sdp"
+        app:layout_constraintTop_toBottomOf="@id/linear1"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        android:orientation="horizontal"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content">
+
+       <com.google.android.material.card.MaterialCardView
+           android:layout_margin="@dimen/_5sdp"
+           android:layout_marginHorizontal="@dimen/_3sdp"
+           android:layout_width="@dimen/_35sdp"
+           app:strokeWidth="0dp"
+           app:cardBackgroundColor="#FDF2F7"
+           app:cardElevation="@dimen/_1sdp"
+           android:layout_height="@dimen/_35sdp">
+           <ImageView
+               android:layout_margin="@dimen/_10sdp"
+               android:layout_width="wrap_content"
+               android:layout_height="wrap_content"
+               android:src="@drawable/phone_ic"/>
+       </com.google.android.material.card.MaterialCardView>
+
+        <com.google.android.material.card.MaterialCardView
+            android:layout_margin="@dimen/_5sdp"
+            android:layout_marginHorizontal="@dimen/_3sdp"
+            android:layout_width="@dimen/_35sdp"
+            app:strokeWidth="0dp"
+            app:cardBackgroundColor="#FDF2F7"
+            app:cardElevation="@dimen/_1sdp"
+            android:layout_height="@dimen/_35sdp">
+            <ImageView
+                android:layout_margin="@dimen/_10sdp"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:src="@drawable/msg_ic"/>
+        </com.google.android.material.card.MaterialCardView>
+
+        <com.google.android.material.card.MaterialCardView
+            android:layout_margin="@dimen/_5sdp"
+            android:layout_marginHorizontal="@dimen/_3sdp"
+            android:layout_width="@dimen/_35sdp"
+            app:strokeWidth="0dp"
+            app:cardBackgroundColor="#FDF2F7"
+            app:cardElevation="@dimen/_1sdp"
+            android:layout_height="@dimen/_35sdp">
+            <ImageView
+                android:layout_margin="@dimen/_10sdp"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:src="@drawable/wifi"/>
+        </com.google.android.material.card.MaterialCardView>
+
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/textView2"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:fontFamily="@font/segoe_bold"
+        android:text="@string/loading_packages"
+        android:textSize="@dimen/_12ssp"
+        app:layout_constraintBottom_toTopOf="@+id/linearLayout"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <LinearLayout
+        android:id="@+id/linearLayout"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="@dimen/_30sdp"
+        android:gravity="center"
+        android:orientation="horizontal"
+        app:layout_constraintBottom_toTopOf="@+id/textView"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent">
+
+        <ProgressBar
+            android:id="@+id/progressBar"
+            style="@style/Widget.AppCompat.ProgressBar.Horizontal"
+            android:max="100"
+            android:layout_width="0dp"
+            android:progressDrawable="@drawable/progress_background"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:progress="35"
+            app:indicatorColor="@color/primaryColor"
+            app:trackColor="#FDF2F7"
+            app:trackThickness="@dimen/_8sdp"
+            app:trackCornerRadius="@dimen/_8sdp" />
+
+        <TextView
+            android:id="@+id/progressTxt"
+            android:textColor="@color/text_color"
+            android:layout_marginStart="@dimen/_10sdp"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/segoe_bold"
+            android:textSize="@dimen/_10ssp"
+            android:text="35%" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/textView"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="@dimen/_20sdp"
+        android:fontFamily="@font/segoe_regular"
+        android:text="@string/please_wait_while_we_fetch_the_latest_offers"
+        android:textColor="#94A3B8"
+        app:layout_constraintBottom_toTopOf="@id/splash_bottom"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
+
+
+
+    <ImageView
+        android:scaleType="fitXY"
+        android:id="@+id/splash_bottom"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:src="@drawable/splash_bottom"
+        />
+
+
+
+</androidx.constraintlayout.widget.ConstraintLayout>

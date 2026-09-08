@@ -1,0 +1,16 @@
+<resources>
+    <string name="app_name">ZongApp</string>
+    <!-- TODO: Remove or change this placeholder text -->
+    <string name="hello_blank_fragment">Hello blank fragment</string>
+    <string name="z_packages"> <font color="#E6007E">Z...</font>Packages</string>
+    <string name="call">Call</string>
+    <string name="sms">SMS</string>
+    <string name="internet">Internet</string>
+    <string name="call_packages">Call Packages</string>
+    <string name="loading_packages">Loading Packages...</string>
+    <string name="please_wait_while_we_fetch_the_latest_offers">Please wait while we fetch the latest offers.</string>
+    <string name="progress_format">%1$d%%</string>
+    <string name="home_item_title">4G LTE Only</string>
+    <string name="home_item_subtitle">Switch to 4G only network mode</string>
+    <string name="quick_tools">Quick Tools</string>
+</resources>
