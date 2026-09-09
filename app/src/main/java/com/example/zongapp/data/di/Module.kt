@@ -1,0 +1,15 @@
+package com.example.zongapp.data.di
+
+import com.example.zongapp.data.repo.NetSpeedRepo
+import com.example.zongapp.features.viewmodel.NetSpeedViewModel
+import org.koin.core.module.dsl.factoryOf
+import org.koin.core.module.dsl.singleOf
+import org.koin.core.module.dsl.viewModelOf
+import org.koin.dsl.module
+
+val appModule = module {
+    viewModelOf( ::NetSpeedViewModel)
+    factoryOf(::NetSpeedRepo)
+}
+
+

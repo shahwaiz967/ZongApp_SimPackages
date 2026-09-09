@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
     tools:context=".features.ui.fragment.HomeFragment">
 
     <ScrollView
@@ -12,87 +12,154 @@
 
 
         <LinearLayout
-            android:paddingHorizontal="@dimen/_10sdp"
-            android:orientation="vertical"
             android:layout_width="match_parent"
-            android:layout_height="match_parent">
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingHorizontal="@dimen/_10sdp">
 
 
             <LinearLayout
-                android:layout_marginVertical="@dimen/_5sdp"
-                app:layout_constraintTop_toTopOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintEnd_toEndOf="parent"
-                android:orientation="horizontal"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content">
-                <include
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_12sdp"
+                android:orientation="horizontal"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent">
+
+                <com.example.zongapp.features.ui.views.HomeTileButton
                     android:id="@+id/call_item"
-                    layout="@layout/item_home_main"/>
-                <include
-                    android:id="@+id/sms_item"
-                    layout="@layout/item_home_main"/>
-                <include
-                    android:id="@+id/internet_item"
-                    layout="@layout/item_home_main"/>
-            </LinearLayout>
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    app:tile_des="@string/call_packages"
+                    app:tile_icon="@drawable/call_icon"
+                    app:tile_title="@string/call" />
 
+                <com.example.zongapp.features.ui.views.HomeTileButton
+                    android:id="@+id/sms_item"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="@dimen/_7sdp"
+                    android:layout_weight="1"
+                    app:tile_des="@string/sms_packages"
+                    app:tile_icon="@drawable/msg_home_icon"
+                    app:tile_title="@string/sms_home" />
+
+                <com.example.zongapp.features.ui.views.HomeTileButton
+                    android:id="@+id/internet_item"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    app:tile_des="@string/international_packages"
+                    app:tile_icon="@drawable/wifi_home_ic"
+                    app:tile_title="@string/internet" />
+            </LinearLayout>
 
 
             <LinearLayout
-                android:layout_marginBottom="@dimen/_15sdp"
-                app:layout_constraintTop_toTopOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintEnd_toEndOf="parent"
-                android:orientation="horizontal"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content">
-                <include
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_7sdp"
+                android:layout_marginBottom="@dimen/_15sdp"
+                android:orientation="horizontal"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent">
+
+                <com.example.zongapp.features.ui.views.HomeTileButton
                     android:id="@+id/city_item"
-                    layout="@layout/item_home_main"/>
-                <include
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    app:tile_des="@string/city_packages"
+                    app:strokeColor="#EBF3FE"
+                    app:tile_StartColor="#F5F9FF"
+                    app:tile_icon="@drawable/location_icon"
+                    app:tile_title="@string/city" />
+
+                <com.example.zongapp.features.ui.views.HomeTileButton
                     android:id="@+id/globel_item"
-                    layout="@layout/item_home_main"/>
-                <include
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="@dimen/_7sdp"
+                    android:layout_weight="1"
+                    app:tile_des="@string/international_packages"
+                    app:tile_icon="@drawable/gloabe_icon"
+                    app:tile_title="@string/globle" />
+
+                <com.example.zongapp.features.ui.views.HomeTileButton
                     android:id="@+id/device_item"
-                    layout="@layout/item_home_main"/>
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    app:strokeColor="#EBF3FE"
+                    app:tile_StartColor="#F5F9FF"
+                    android:layout_weight="1"
+                    app:tile_des="@string/device_offers"
+                    app:tile_icon="@drawable/phone_icon"
+                    app:tile_title="@string/device" />
+
             </LinearLayout>
 
 
-            <include
+            <com.example.zongapp.features.ui.views.HomeLinearTileButton
                 android:id="@+id/internet_speed_item"
-                layout="@layout/item_home_second"/>
-            <include
+                android:layout_marginTop="@dimen/_5sdp"
+                app:linear_tile_title="@string/internet_speed_test"
+                app:linear_tile_icon="@drawable/speed_icon"
+                app:linear_tile_des="@string/check_your_real_time_internet_speed"
+                android:layout_height="wrap_content"
+                app:tile_BackColor="#FFF2F6"
+                app:linear_strokeColor="#FCE4EC"
+                android:layout_width="match_parent"/>
+
+            <com.example.zongapp.features.ui.views.HomeLinearTileButton
+                app:tile_BackColor="#F3F8FE"
+                app:linear_strokeColor="#E3EFFD"
                 android:id="@+id/fourG_lite_item"
-                layout="@layout/item_home_second"/>
-            <include
+                android:layout_marginTop="@dimen/_5sdp"
+                app:linear_tile_title="@string/home_item_title"
+                app:linear_tile_icon="@drawable/internet_speed_icon"
+                app:linear_tile_des="@string/home_item_subtitle"
+                android:layout_height="wrap_content"
+                android:layout_width="match_parent"/>
+
+            <com.example.zongapp.features.ui.views.HomeLinearTileButton
                 android:id="@+id/sim_code_item"
-                layout="@layout/item_home_second"/>
+                android:layout_marginTop="@dimen/_5sdp"
+                app:tile_BackColor="#FFF2F6"
+                app:linear_strokeColor="#FCE4EC"
+                app:linear_tile_title="@string/important_sim_codes"
+                app:linear_tile_icon="@drawable/sim_codes_icon"
+                app:linear_tile_des="@string/all_useful_ussd_codes_in_one_place"
+                android:layout_height="wrap_content"
+                android:layout_width="match_parent"/>
 
 
 
             <TextView
-                android:layout_marginBottom="@dimen/_10sdp"
-                android:layout_marginTop="@dimen/_10sdp"
-                android:textSize="@dimen/_15ssp"
-                android:fontFamily="@font/segoe_bold"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="@string/quick_tools"/>
+                android:layout_marginTop="@dimen/_10sdp"
+                android:layout_marginBottom="@dimen/_10sdp"
+                android:fontFamily="@font/segoe_bold"
+                android:text="@string/quick_tools"
+                android:textSize="@dimen/_15ssp" />
 
             <LinearLayout
-                android:gravity="center_horizontal"
-                android:orientation="horizontal"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content">
+                android:layout_height="wrap_content"
+                android:gravity="center_horizontal"
+                android:orientation="horizontal">
 
                 <LinearLayout
-                    android:padding="@dimen/_7sdp"
-                    android:orientation="vertical"
-                    android:gravity="center"
                     android:layout_width="0dp"
+                    android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:layout_height="wrap_content">
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:padding="@dimen/_7sdp">
+
                     <FrameLayout
                         android:id="@+id/arrowContainer"
                         android:layout_width="@dimen/_40sdp"
@@ -103,29 +170,32 @@
                         app:layout_constraintTop_toTopOf="parent">
 
                         <ImageView
-                            android:layout_margin="@dimen/_10sdp"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_gravity="center"
+                            android:layout_margin="@dimen/_10sdp"
                             android:src="@drawable/adavance_balance_ic"
                             tools:ignore="ContentDescription" />
                     </FrameLayout>
 
                     <TextView
-                        android:fontFamily="@font/segoe_semibold"
-                        android:layout_marginTop="@dimen/_5sdp"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Advance\nBalance"/>
+                        android:layout_marginTop="@dimen/_5sdp"
+                        android:fontFamily="@font/segoe_semibold"
+                        android:gravity="center"
+                        android:text="Advance\nBalance" />
 
                 </LinearLayout>
+
                 <LinearLayout
-                    android:padding="@dimen/_7sdp"
-                    android:orientation="vertical"
-                    android:gravity="center"
                     android:layout_width="0dp"
+                    android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:layout_height="wrap_content">
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:padding="@dimen/_7sdp">
+
                     <FrameLayout
                         android:layout_width="@dimen/_40sdp"
                         android:layout_height="@dimen/_40sdp"
@@ -143,20 +213,23 @@
                     </FrameLayout>
 
                     <TextView
-                        android:fontFamily="@font/segoe_semibold"
-                        android:layout_marginTop="@dimen/_5sdp"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Balance\nCheck"/>
+                        android:layout_marginTop="@dimen/_5sdp"
+                        android:gravity="center"
+                        android:fontFamily="@font/segoe_semibold"
+                        android:text="Balance\nCheck" />
 
                 </LinearLayout>
+
                 <LinearLayout
-                    android:padding="@dimen/_7sdp"
-                    android:orientation="vertical"
-                    android:gravity="center"
                     android:layout_width="0dp"
+                    android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:layout_height="wrap_content">
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:padding="@dimen/_7sdp">
+
                     <FrameLayout
 
                         android:layout_width="@dimen/_40sdp"
@@ -175,20 +248,22 @@
                     </FrameLayout>
 
                     <TextView
-                        android:fontFamily="@font/segoe_semibold"
-                        android:layout_marginTop="@dimen/_5sdp"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="MB Check"/>
+                        android:layout_marginTop="@dimen/_5sdp"
+                        android:fontFamily="@font/segoe_semibold"
+                        android:text="MB Check" />
 
                 </LinearLayout>
+
                 <LinearLayout
-                    android:padding="@dimen/_7sdp"
-                    android:orientation="vertical"
-                    android:gravity="center"
                     android:layout_width="0dp"
+                    android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:layout_height="wrap_content">
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:padding="@dimen/_7sdp">
+
                     <FrameLayout
                         android:layout_width="@dimen/_40sdp"
                         android:layout_height="@dimen/_40sdp"
@@ -206,18 +281,18 @@
                     </FrameLayout>
 
                     <TextView
-                        android:fontFamily="@font/segoe_semibold"
-                        android:layout_marginTop="@dimen/_5sdp"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Emergency\nNumbers"/>
+                        android:layout_marginTop="@dimen/_5sdp"
+                        android:fontFamily="@font/segoe_semibold"
+                        android:gravity="center"
+                        android:text="Emergency\nNumbers" />
 
                 </LinearLayout>
             </LinearLayout>
 
         </LinearLayout>
     </ScrollView>
-
 
 
 </androidx.constraintlayout.widget.ConstraintLayout>

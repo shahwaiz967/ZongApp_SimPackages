@@ -14,4 +14,14 @@
         android:name="com.example.zongapp.features.ui.fragment.HomeFragment"
         tools:layout="@layout/fragment_home"/>
 
+    <fragment
+        android:id="@+id/netSpeedFragment"
+        android:name="com.example.zongapp.features.ui.fragment.NetSpeedFragment"
+        tools:layout="@layout/fragment_net_speed"/>
+
+    <fragment
+        android:id="@+id/callOffersFragment"
+        android:name="com.example.zongapp.features.ui.fragment.CallOffersFragment"
+        tools:layout="@layout/fragment_call_offers"/>
+
 </navigation>

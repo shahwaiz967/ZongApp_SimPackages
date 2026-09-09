@@ -358,92 +358,12 @@ object ThemeManager {
 }
 
 
-enum class SearchEngine(val title: String, val searchUrl: String, val homeUrl: String){
-    GOOGLE("Google", "https://www.google.com/search?q=", "https://www.google.com"),
-    BING("Bing", "https://www.bing.com/search?q=", "https://www.bing.com"),
-    DUCKDUCKGO("DuckDuckGo", "https://duckduckgo.com/?q=", "https://duckduckgo.com"),
-    BAIDU("Baidu", "https://www.baidu.com/s?wd=", "https://www.baidu.com"),
-    YANDEX("Yandex", "https://yandex.com/search/?text=", "https://yandex.com"),
-    YAHOO("Yahoo", "https://search.yahoo.com/search?p=", "https://search.yahoo.com"),
-    SOGOU("Sogou", "https://www.sogou.com/web?query=", "https://www.sogou.com"),
-    QIK("Qik", "https://www.qik.com/search?q=", "https://www.qik.com"),
-    BRAVE("Brave", "https://search.brave.com/search?q=", "https://search.brave.com"),
-    STARTPAGE("Startpage", "https://startpage.com/sp/search?query=", "https://startpage.com"),
-    ECOSIA("Ecosia", "https://www.ecosia.org/search?q=", "https://www.ecosia.org"),
-}
 
 
 
 
-object SearchEngineManager {
-    private const val PREFS = "search_engine_prefs"
-    private const val KEY_SEARCH_ENGINE = "search_engine"
-
-    fun getSelectedSearchEngine(context: Context): SearchEngine {
-        val name = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
-            .getString(KEY_SEARCH_ENGINE, SearchEngine.GOOGLE.name)
-        return try {
-            SearchEngine.valueOf(name ?: SearchEngine.GOOGLE.name)
-        } catch (e: Exception) {
-            SearchEngine.GOOGLE
-        }
-    }
-
-    fun setSelectedSearchEngine(context: Context, searchEngine: SearchEngine) {
-        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
-            .edit()
-            .putString(KEY_SEARCH_ENGINE, searchEngine.name)
-            .apply()
-    }
-}
 
 
-object PrefManager {
-    private const val PREFS = "app_prefs"
-    private const val KEY_FIRST_RUN = "is_first_run"
-
-    private const val KEY_AUTO_DOWNLOAD = "auto_download"
-    private const val KEY_DOWNLOAD_TYPE = "download_type"
-
-    const val TYPE_VIDEO = "video"
-    const val TYPE_AUDIO = "audio"
-
-    fun isFirstRun(context: Context): Boolean {
-        return context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
-            .getBoolean(KEY_FIRST_RUN, true)
-    }
-
-    fun setFirstRun(context: Context, isFirstRun: Boolean) {
-        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
-            .edit()
-            .putBoolean(KEY_FIRST_RUN, isFirstRun)
-            .apply()
-    }
-
-    fun isAutoDownloadEnabled(context: Context): Boolean {
-        return context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
-            .getBoolean(KEY_AUTO_DOWNLOAD, false)
-    }
-
-    fun setAutoDownloadEnabled(context: Context, enabled: Boolean) {
-        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
-            .edit()
-            .putBoolean(KEY_AUTO_DOWNLOAD, enabled)
-            .apply()
-    }
-
-    fun getDownloadType(context: Context): String {
-        return context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
-            .getString(KEY_DOWNLOAD_TYPE, TYPE_VIDEO) ?: TYPE_VIDEO
-    }
-
-    fun setDownloadType(context: Context, type: String) {
-        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
-            .edit()
-            .putString(KEY_DOWNLOAD_TYPE, type)
-            .apply()
-    }
-}
 
 
 
