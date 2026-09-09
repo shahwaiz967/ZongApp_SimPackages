@@ -4,11 +4,11 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-
+    android:orientation="vertical"
     app:title="@string/call_offers"
     app:des="@string/choose_the_best_voice_package_for_you"
     app:menuButton="@drawable/menu_icon"
-    tools:context=".features.ui.fragment.CallOffersFragment">
+    tools:context=".features.ui.fragment.OffersFragment">
 
     <LinearLayout
         android:id="@+id/tabLayout"
@@ -20,26 +20,23 @@
         android:orientation="horizontal"
         android:padding="@dimen/_4sdp">
 
-        <com.google.android.material.card.MaterialCardView
+        <TextView
+            android:layout_marginHorizontal="@dimen/_3sdp"
             android:id="@+id/tvDaily"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            app:cardBackgroundColor="@color/primaryColor"
-            >
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:fontFamily="@font/segoe_bold"
-                android:gravity="center"
-                android:paddingVertical="@dimen/_8sdp"
-                android:text="@string/daily"
-                android:textColor="@color/white"
-                android:textSize="@dimen/_12ssp"
-                />
-        </com.google.android.material.card.MaterialCardView>
+            android:background="@drawable/bg_tab_selected"
+            android:fontFamily="@font/segoe_bold"
+            android:gravity="center"
+            android:paddingVertical="@dimen/_8sdp"
+            android:text="@string/daily"
+            android:textColor="@color/white"
+            android:textSize="@dimen/_12ssp" />
 
         <TextView
+            android:layout_marginHorizontal="@dimen/_3sdp"
+            android:background="@drawable/bg_tab_unselected"
             android:id="@+id/tv3Day"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
@@ -52,6 +49,8 @@
             android:textSize="@dimen/_12ssp" />
 
         <TextView
+            android:layout_marginHorizontal="@dimen/_3sdp"
+            android:background="@drawable/bg_tab_unselected"
             android:id="@+id/tvWeekly"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
@@ -64,6 +63,8 @@
             android:textSize="@dimen/_12ssp" />
 
         <TextView
+            android:layout_marginHorizontal="@dimen/_3sdp"
+            android:background="@drawable/bg_tab_unselected"
             android:id="@+id/tvMonthly"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
@@ -83,6 +84,7 @@
         android:layout_height="0dp"
         android:layout_marginTop="@dimen/_10sdp"
         android:layout_weight="1"
+        android:clipToPadding="false"
         android:padding="@dimen/_10sdp"
         tools:listitem="@layout/item_call_offers" />
 

@@ -47,4 +47,6 @@
     <string name="weekly">Weekly</string>
     <string name="monthly">Monthly</string>
     <string name="with_zong_daily_voice_offer_zong_customers_can_enjoy_20_mins_daily_to_stay_connected_with_their_loved_ones_at_any_time_from_anywhere">With Zong Daily Voice Offer, Zong customers can enjoy 20 mins daily to stay connected with their loved ones at any time from anywhere.</string>
+
+    <string name="mac_address">MAC Address</string>
 </resources>

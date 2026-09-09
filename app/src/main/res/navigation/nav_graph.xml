@@ -21,7 +21,7 @@
 
     <fragment
         android:id="@+id/callOffersFragment"
-        android:name="com.example.zongapp.features.ui.fragment.CallOffersFragment"
+        android:name="com.example.zongapp.features.ui.fragment.OffersFragment"
         tools:layout="@layout/fragment_call_offers"/>
 
 </navigation>

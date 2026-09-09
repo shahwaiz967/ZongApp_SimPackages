@@ -31,7 +31,19 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>() {
                 safeNavigate(R.id.netSpeedFragment)
             }
             callItem.setOnClickListener {
-                safeNavigate(R.id.callOffersFragment)
+                safeNavigate(R.id.callOffersFragment, args = Bundle().apply {
+                    putInt(OffersFragment.PACKAGE_KEY, 1)
+                })
+            }
+            internetItem.setOnClickListener {
+                safeNavigate(R.id.callOffersFragment, args = Bundle().apply {
+                    putInt(OffersFragment.PACKAGE_KEY, 3)
+                })
+            }
+            smsItem.setOnClickListener {
+                safeNavigate(R.id.callOffersFragment, args = Bundle().apply {
+                    putInt(OffersFragment.PACKAGE_KEY, 2)
+                })
             }
         }
     }
