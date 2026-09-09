@@ -21,12 +21,17 @@ android {
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
+    base.archivesName.set("Zong_App${defaultConfig.versionName}")
 
     buildTypes {
         release {
             optimization {
                 enable = false
             }
+        }
+        debug {
+            isMinifyEnabled = true
+            isShrinkResources = true
         }
     }
     compileOptions {
