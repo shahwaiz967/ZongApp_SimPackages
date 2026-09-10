@@ -22,4 +22,12 @@
         <attr name="linear_strokeColor" format="color" />
         <attr name="tile_BackColor" format="color" />
     </declare-styleable>
+
+    <declare-styleable name="FourGHomeTileButton">
+        <attr name="fourG_title" format="string" />
+        <attr name="fourG_des" format="string" />
+        <attr name="fourG_icon" format="reference" />
+        <attr name="fourG_strokeColor" format="color" />
+        <attr name="fourG_backColor" format="color"/>
+    </declare-styleable>
 </resources>

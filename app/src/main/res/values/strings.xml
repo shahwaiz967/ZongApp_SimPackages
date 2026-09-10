@@ -49,4 +49,35 @@
     <string name="with_zong_daily_voice_offer_zong_customers_can_enjoy_20_mins_daily_to_stay_connected_with_their_loved_ones_at_any_time_from_anywhere">With Zong Daily Voice Offer, Zong customers can enjoy 20 mins daily to stay connected with their loved ones at any time from anywhere.</string>
 
     <string name="mac_address">MAC Address</string>
+    <string name="sms_offers">SMS Offers</string>
+    <string name="internet_offers">Internet Offers</string>
+    <string name="city_offers">City Offers</string>
+    <string name="global_offers">Global Offers</string>
+    <string name="saudia">Saudia</string>
+    <string name="uae">UAE</string>
+    <string name="turkey">Turkey</string>
+    <string name="china">China</string>
+    <string name="optimize_your_network_for_better_speed">Optimize your network for better speed</string>
+    <string name="_4g_settings">4G Settings</string>
+    <string name="kb_s">0 KB/s</string>
+    <string name="below_android_11">Below Android 11</string>
+    <string name="set_4g_only_android_10_and_below">Set 4G only (Android 10 and below)</string>
+    <string name="android_11_and_above">Android 11 And above</string>
+    <string name="set_4g_only_android_11">Set 4G only (Android 11+)</string>
+    <string name="how_to_use">How to use ?</string>
+    <string name="four_g">4G</string>
+    <string name="eleven">11</string>
+    <string name="_4g_lite_setting">4G Lite Setting</string>
+    <string name="manage_your_network_and_sim_easily">Manage your network and sim easily</string>
+    <string name="_4g_lite_only">4g Lite Only</string>
+    <string name="set_network_to_4g_only">Set network to 4G only</string>
+    <string name="signal_strength">Signal Strength</string>
+    <string name="check_sim_signal">Check sim signal</string>
+    <string name="test_internet_speed">Test internet speed</string>
+    <string name="data_uses">Data Uses</string>
+    <string name="monitor_data_usage">Monitor data usage</string>
+    <string name="sim_info">SIM Info</string>
+    <string name="view_sim_details">View SIM details</string>
+    <string name="step_by_step_guide">Step by step guide</string>
+    <string name="question_mark">&#63;</string>
 </resources>

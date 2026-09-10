@@ -235,6 +235,7 @@
                         android:textSize="@dimen/_9ssp" />
 
                     <TextView
+                        android:maxLines="1"
                         android:id="@+id/tvInternet"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
@@ -272,6 +273,7 @@
                         android:textSize="@dimen/_9ssp" />
 
                     <TextView
+                        android:maxLines="1"
                         android:id="@+id/tvValidity"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
@@ -309,6 +311,7 @@
                         android:textSize="@dimen/_9ssp" />
 
                     <TextView
+                        android:maxLines="1"
                         android:id="@+id/tvPrice"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
@@ -334,6 +337,7 @@
             app:layout_constraintTop_toBottomOf="@id/linear2">
 
             <com.google.android.material.card.MaterialCardView
+                android:id="@+id/activateBtn"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_marginEnd="@dimen/_5sdp"
@@ -356,6 +360,7 @@
                         android:src="@drawable/phone_ic"
                         app:tint="@color/white" />
                     <LinearLayout
+                        android:gravity="center"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:orientation="vertical"
@@ -407,6 +412,7 @@
                         android:src="@drawable/phone_ic"
                         app:tint="@color/primaryColor" />
                     <LinearLayout
+                        android:gravity="center"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:orientation="vertical"
@@ -456,6 +462,7 @@
                         android:src="@drawable/phone_ic"
                         app:tint="@color/primaryColor" />
                     <LinearLayout
+                        android:gravity="center"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:orientation="vertical"

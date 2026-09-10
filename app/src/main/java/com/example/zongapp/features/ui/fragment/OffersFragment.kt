@@ -21,7 +21,7 @@ class OffersFragment : BaseFragment<FragmentCallOffersBinding>() {
         const val PACKAGE_KEY = "package_key"
     }
 
-    //1 for Call, 2 for SMS, 3 for Internet
+    //1 for Call, 2 for SMS, 3 for Internet 4, for City Offers, 5 for Global Offers
     private val packageFor get() = arguments?.getInt(PACKAGE_KEY, 1) ?: 1
     override fun binLayout(
         inflater: LayoutInflater,
@@ -35,12 +35,13 @@ class OffersFragment : BaseFragment<FragmentCallOffersBinding>() {
         super.onViewCreated(view, savedInstanceState)
         binding.root.title = when(packageFor){
             1 -> getString(R.string.call_offers)
-            2 -> "SMS Offers"
-            else -> "Internet Offers"
+            2 -> getString(R.string.sms_offers)
+            3 -> getString(R.string.internet_offers)
+            4 -> getString(R.string.city_offers)
+            else -> getString(R.string.global_offers)
         }
         setupRecyclerView()
         setupTabs()
-        filterOffers(1)
         updateTabs(
             selectedTab = binding.tvDaily,
             allTabs = listOf(binding.tvDaily, binding.tv3Day, binding.tvWeekly, binding.tvMonthly)
@@ -55,25 +56,54 @@ class OffersFragment : BaseFragment<FragmentCallOffersBinding>() {
     }
 
     private fun setupTabs() {
+        if (packageFor == 5) {
+            binding.tvDaily.text = getString(R.string.saudia)
+            binding.tv3Day.text = getString(R.string.uae)
+            binding.tvWeekly.text = getString(R.string.turkey)
+            binding.tvMonthly.text = getString(R.string.china)
 
-        val tabsMapping = mapOf(
-            binding.tvDaily to 1,
-            binding.tv3Day to 3,
-            binding.tvWeekly to 7,
-            binding.tvMonthly to 30
-        )
+            val tabsMapping = mapOf(
+                binding.tvDaily to "Saudia",
+                binding.tv3Day to "UAE",
+                binding.tvWeekly to "Turkey",
+                binding.tvMonthly to "China"
+            )
 
-        tabsMapping.forEach { (tab, validity) ->
-            tab.setOnClickListener {
-                updateTabs(tab, tabsMapping.keys.toList())
-                filterOffers(validity)
+            tabsMapping.forEach { (tab, country) ->
+                tab.setOnClickListener {
+                    updateTabs(tab, tabsMapping.keys.toList())
+                    filterOffersByCountry(country)
+                }
             }
+            filterOffersByCountry("Saudia")
+        } else {
+            val tabsMapping = mapOf(
+                binding.tvDaily to 1,
+                binding.tv3Day to 3,
+                binding.tvWeekly to 7,
+                binding.tvMonthly to 30
+            )
+
+            tabsMapping.forEach { (tab, validity) ->
+                tab.setOnClickListener {
+                    updateTabs(tab, tabsMapping.keys.toList())
+                    filterOffers(validity)
+                }
+            }
+            filterOffers(1)
         }
     }
 
     private fun filterOffers(validity: Int) {
         val filteredList = OffersPackages.getOffers(packageFor).filter { item ->
             item.validity == validity
+        }
+        offerAdapter.submitList(filteredList)
+    }
+
+    private fun filterOffersByCountry(country: String) {
+        val filteredList = OffersPackages.getOffers(packageFor).filter { item ->
+            item.title?.contains(country, ignoreCase = true) == true
         }
         offerAdapter.submitList(filteredList)
     }

@@ -5,8 +5,10 @@ import android.app.Activity
 import android.app.role.RoleManager
 import android.content.ClipboardManager
 import android.content.Context
+import android.content.Intent
 import android.graphics.RenderEffect
 import android.graphics.Shader
+import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import android.util.Log
@@ -110,6 +112,33 @@ fun ImageView.animateMockup() {
         .transition(DrawableTransitionOptions.withCrossFade())
         .into(this)
 }*/
+
+fun handleActivation(context: Context, code: String) {
+    try {
+        if (code.contains("SMS", ignoreCase = true) || code.contains("Send to", ignoreCase = true)) {
+            val number = code.split(" ").lastOrNull()?.filter { it.isDigit() } ?: ""
+            val message = if (code.contains("'")) {
+                code.substringAfter("'").substringBefore("'")
+            } else {
+                code.substringBefore("to", "").replace("SMS", "", true).trim()
+            }
+            val intent = Intent(Intent.ACTION_SENDTO, Uri.parse("smsto:$number")).apply {
+                putExtra("sms_body", message)
+            }
+            context.startActivity(intent)
+        } else {
+
+            val intent = Intent(Intent.ACTION_DIAL, Uri.fromParts("tel", code, null))
+            context.startActivity(intent)
+        }
+    } catch (_: Exception) {
+
+        try {
+            val intent = Intent(Intent.ACTION_DIAL, Uri.parse("tel:${Uri.encode(code)}"))
+            context.startActivity(intent)
+        } catch (_: Exception) { }
+    }
+}
 
 fun Fragment.safePopBackStack() {
     if (this.isAdded && this.view != null && this.lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) {

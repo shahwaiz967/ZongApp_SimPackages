@@ -35,16 +35,36 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>() {
                     putInt(OffersFragment.PACKAGE_KEY, 1)
                 })
             }
-            internetItem.setOnClickListener {
-                safeNavigate(R.id.callOffersFragment, args = Bundle().apply {
-                    putInt(OffersFragment.PACKAGE_KEY, 3)
-                })
-            }
             smsItem.setOnClickListener {
                 safeNavigate(R.id.callOffersFragment, args = Bundle().apply {
                     putInt(OffersFragment.PACKAGE_KEY, 2)
                 })
             }
+            internetItem.setOnClickListener {
+                safeNavigate(R.id.callOffersFragment, args = Bundle().apply {
+                    putInt(OffersFragment.PACKAGE_KEY, 3)
+                })
+            }
+
+            cityItem.setOnClickListener {
+                safeNavigate(R.id.callOffersFragment, args = Bundle().apply {
+                    putInt(OffersFragment.PACKAGE_KEY, 4)
+                })
+            }
+
+            globelItem.setOnClickListener {
+                safeNavigate(R.id.callOffersFragment, args = Bundle().apply {
+                    putInt(OffersFragment.PACKAGE_KEY, 5)
+                })
+            }
+            deviceItem.setOnClickListener {
+                safeNavigate(R.id.deviceFragment)
+            }
+
+            fourGLiteItem.setOnClickListener {
+                safeNavigate(R.id.fourGFragment)
+            }
+
         }
     }
 

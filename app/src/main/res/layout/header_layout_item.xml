@@ -15,7 +15,7 @@
             android:id="@+id/btnBack"
             android:layout_width="@dimen/_36sdp"
             android:layout_height="@dimen/_36sdp"
-            android:layout_marginStart="@dimen/_14sdp"
+            android:layout_marginStart="@dimen/_10sdp"
             android:background="@drawable/bg_arrow_container"
             android:contentDescription="@string/app_name"
             android:padding="@dimen/_10sdp"
@@ -32,8 +32,8 @@
             android:gravity="center"
             android:orientation="vertical"
             app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintEnd_toStartOf="@+id/btnMenu"
-            app:layout_constraintStart_toEndOf="@+id/btnBack"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent">
 
             <TextView
@@ -66,7 +66,7 @@
             android:id="@+id/btnMenu"
             android:layout_width="@dimen/_36sdp"
             android:layout_height="@dimen/_36sdp"
-            android:layout_marginEnd="@dimen/_14sdp"
+            android:layout_marginEnd="@dimen/_10sdp"
             android:background="@drawable/bg_arrow_container"
             android:contentDescription="@string/app_name"
             android:padding="@dimen/_10sdp"

@@ -6,6 +6,7 @@ import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
 import com.example.zongapp.data.models.Package
+import com.example.zongapp.data.utils.handleActivation
 import com.example.zongapp.databinding.ItemCallOffersBinding
 
 class CallOfferAdapters : ListAdapter<Package, CallOfferAdapters.ViewHolder>(DiffCallback()) {
@@ -20,7 +21,7 @@ class CallOfferAdapters : ListAdapter<Package, CallOfferAdapters.ViewHolder>(Dif
         holder.bind(getItem(position))
     }
 
-    class ViewHolder(private val binding: ItemCallOffersBinding) :
+    inner class ViewHolder(private val binding: ItemCallOffersBinding) :
         RecyclerView.ViewHolder(binding.root) {
         fun bind(item: Package) {
             binding.apply {
@@ -38,8 +39,16 @@ class CallOfferAdapters : ListAdapter<Package, CallOfferAdapters.ViewHolder>(Dif
                 tvStatusCode.text = item.status
                 tvDescription.text = item.desc
             }
+            binding.activateBtn.setOnClickListener {
+                item.activate?.let {code ->
+                    handleActivation(binding.root.context, code)
+                }
+            }
         }
+
     }
+
+
 
     class DiffCallback : DiffUtil.ItemCallback<Package>() {
         override fun areItemsTheSame(oldItem: Package, newItem: Package): Boolean =
