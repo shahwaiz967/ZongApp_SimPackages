@@ -70,4 +70,6 @@ dependencies {
     ksp(libs.hilt.compiler)
 
     implementation("com.google.code.gson:gson:2.13.2")
+
+    implementation ("com.airbnb.android:lottie:+")
 }

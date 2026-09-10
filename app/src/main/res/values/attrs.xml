@@ -5,6 +5,7 @@
         <attr name="menuButton" format="reference" />
         <attr name="title" format="string" />
         <attr name="des" format="string" />
+        />
     </declare-styleable>
 
     <declare-styleable name="HomeTileButton">

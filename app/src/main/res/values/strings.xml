@@ -80,4 +80,37 @@
     <string name="view_sim_details">View SIM details</string>
     <string name="step_by_step_guide">Step by step guide</string>
     <string name="question_mark">&#63;</string>
+    <string name="save_balance">Save Balance</string>
+    <string name="keep_your_balance_safe">Keep your balance safe</string>
+    <string name="free_mb">Free MB</string>
+    <string name="sim_information"> <font color="#E6007E">Sim</font> Information</string>
+    <string name="sim_1">SIM 1</string>
+    <string name="sim_2">SIM 2</string>
+    <string name="ufone">Ufone</string>
+    <string name="carrier_name">Carrier Name</string>
+    <string name="display_name">Display Name</string>
+    <string name="country_iso">Country ISO</string>
+    <string name="mcc">MCC</string>
+    <string name="mnc">MNC</string>
+    <string name="sim_slot_index">Sim Slot Index</string>
+    <string name="subscription_id">Subscription ID</string>
+    <string name="roaming">Roaming</string>
+    <string name="no">No</string>
+    <string name="no_sim_available">No SIM Available</string>
+    <string name="no_sim_card_inserted">No SIM Card Inserted</string>
+    <string name="pk">PK</string>
+    <string name="val_410">410</string>
+    <string name="val_03">03</string>
+    <string name="val_0">0</string>
+    <string name="val_1">1</string>
+    <string name="val_2">2</string>
+    <string name="fourg_speed_test"> <font color="#E60067">Speed</font>  Test</string>
+    <string name="server">Server</string>
+    <string name="stop">Stop</string>
+    <string name="data_usage"> <font color="#E6007E">Data</font> Usage</string>
+    <string name="date">Date</string>
+    <string name="mobile">Mobile</string>
+    <string name="wifi">Wifi</string>
+    <string name="sep_7_2026">Sep 7,2026</string>
+    <string name="sim_signal_strength"> <font color="#E6007E">Sim Signal</font> Strength</string>
 </resources>

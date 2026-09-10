@@ -41,6 +41,7 @@ class TitleLayout @JvmOverloads constructor(
                 binding.btnMenu.setImageResource(value)
         }
 
+
     var onMenuClick: (() -> Unit)? = null
 
     init {
@@ -74,6 +75,7 @@ class TitleLayout @JvmOverloads constructor(
                 R.styleable.TitleLayout_menuButton,
                 0
             )
+
         }
 
     }

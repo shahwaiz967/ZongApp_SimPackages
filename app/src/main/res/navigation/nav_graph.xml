@@ -36,4 +36,17 @@
         android:id="@+id/signalStrengthFragment"
         android:name="com.example.zongapp.features.ui.fragment.SignalStrengthFragment"
         tools:layout="@layout/fragment_signal_strength"/>
+    <fragment
+    android:id="@+id/simFeaturesFragment"
+    android:name="com.example.zongapp.features.ui.fragment.SimFeaturesFragment"
+    tools:layout="@layout/fragment_sim_features"/>
+    <fragment
+        android:id="@+id/speedTestFragment"
+        android:name="com.example.zongapp.features.ui.fragment.SpeedTestFragment"
+        tools:layout="@layout/fragment_speed_test"/>
+
+    <fragment
+        android:id="@+id/dataUsageFragment"
+        android:name="com.example.zongapp.features.ui.fragment.DataUsageFragment"
+        tools:layout="@layout/fragment_data_usage"/>
 </navigation>

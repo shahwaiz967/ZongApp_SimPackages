@@ -24,8 +24,14 @@ class FourgHomeFragment : BaseFragment<FragmentFourgHomeBinding>() {
         binding.itemFourGOnly.tvIconText.text = getString(R.string.four_g)
         binding.itemFourGOnly.tvSubtitle.text = getString(R.string.set_network_to_4g_only)
 
-        binding.btnSignalStrength.setOnClickListener {
+        binding.itemFourGOnly.root.setOnClickListener {
             safeNavigate(R.id.signalStrengthFragment)
+        }
+        binding.btnSimInfo.setOnClickListener {
+            safeNavigate(R.id.simFeaturesFragment)
+        }
+        binding.btnSpeedTest.setOnClickListener {
+            safeNavigate(R.id.speedTestFragment)
         }
     }
 

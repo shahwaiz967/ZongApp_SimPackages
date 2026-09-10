@@ -291,6 +291,120 @@
                 </LinearLayout>
             </LinearLayout>
 
+            <LinearLayout
+                android:gravity="center"
+                android:layout_marginTop="@dimen/_10sdp"
+                android:orientation="horizontal"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <com.google.android.material.card.MaterialCardView
+                    android:layout_marginEnd="@dimen/_5sdp"
+                    app:cardBackgroundColor="@color/white"
+                    app:strokeWidth="@dimen/_1sdp"
+                    app:strokeColor="@color/card_stroke_cokor"
+                    app:cardCornerRadius="@dimen/_20sdp"
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:layout_height="wrap_content">
+                    <androidx.constraintlayout.widget.ConstraintLayout
+                        android:layout_width="match_parent"
+                        android:paddingHorizontal="@dimen/_10sdp"
+                        android:paddingVertical="@dimen/_15sdp"
+                        android:layout_height="match_parent">
+                        <ImageView
+                            android:layout_marginVertical="@dimen/_4sdp"
+                            android:id="@+id/imageView"
+                            app:layout_constraintTop_toTopOf="parent"
+                            app:layout_constraintStart_toStartOf="parent"
+                            android:src="@drawable/icon_save_balance"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            />
+
+                        <TextView
+                            android:layout_marginStart="@dimen/_3sdp"
+                            android:id="@+id/txtView"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            app:layout_constraintTop_toTopOf="parent"
+                            android:text="@string/save_balance"
+                            android:fontFamily="@font/segoe_bold"
+                            app:layout_constraintStart_toEndOf="@id/imageView"/>
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            app:layout_constraintTop_toBottomOf="@id/txtView"
+                            android:text="@string/keep_your_balance_safe"
+                            android:textSize="@dimen/_8ssp"
+                            android:fontFamily="@font/segoe_regular"
+                            app:layout_constraintStart_toStartOf="@id/txtView"/>
+
+                        <ImageView
+                            app:layout_constraintTop_toTopOf="parent"
+                            app:layout_constraintEnd_toEndOf="parent"
+                            android:src="@drawable/mini_action_chevron"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            />
+                    </androidx.constraintlayout.widget.ConstraintLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+                <com.google.android.material.card.MaterialCardView
+                    app:cardBackgroundColor="@color/white"
+                    app:strokeWidth="@dimen/_1sdp"
+                    app:strokeColor="@color/card_stroke_cokor"
+                    android:layout_marginStart="@dimen/_5sdp"
+                    app:cardCornerRadius="@dimen/_20sdp"
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:layout_height="wrap_content">
+                    <androidx.constraintlayout.widget.ConstraintLayout
+                        android:layout_width="match_parent"
+                        android:paddingHorizontal="@dimen/_10sdp"
+                        android:paddingVertical="@dimen/_15sdp"
+                        android:layout_height="match_parent">
+                        <ImageView
+                            android:id="@+id/imageView1"
+                            app:layout_constraintTop_toTopOf="parent"
+                            app:layout_constraintStart_toStartOf="parent"
+                            android:src="@drawable/icon_free_mbs"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            />
+
+                        <TextView
+                            android:layout_marginStart="@dimen/_3sdp"
+                            android:id="@+id/txtView1"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            app:layout_constraintTop_toTopOf="parent"
+                            android:text="@string/free_mb"
+                            android:fontFamily="@font/segoe_bold"
+                            app:layout_constraintStart_toEndOf="@id/imageView1"/>
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            app:layout_constraintTop_toBottomOf="@id/txtView1"
+                            android:text="Latest Free MB Offers"
+                            android:textSize="@dimen/_8ssp"
+                            android:fontFamily="@font/segoe_regular"
+                            app:layout_constraintStart_toStartOf="@id/txtView1"/>
+
+                        <ImageView
+                            app:layout_constraintTop_toTopOf="parent"
+                            app:layout_constraintEnd_toEndOf="parent"
+                            android:src="@drawable/mini_action_chevron"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            />
+                    </androidx.constraintlayout.widget.ConstraintLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+            </LinearLayout>
+
+
+
         </LinearLayout>
     </ScrollView>
 
