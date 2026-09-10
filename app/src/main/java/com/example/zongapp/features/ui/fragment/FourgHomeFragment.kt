@@ -33,6 +33,12 @@ class FourgHomeFragment : BaseFragment<FragmentFourgHomeBinding>() {
         binding.btnSpeedTest.setOnClickListener {
             safeNavigate(R.id.speedTestFragment)
         }
+        binding.btnSignalStrength.setOnClickListener {
+            safeNavigate(R.id.sImSignalFragment)
+        }
+        binding.btnDataUses.setOnClickListener {
+            safeNavigate(R.id.dataUsageFragment)
+        }
     }
 
 

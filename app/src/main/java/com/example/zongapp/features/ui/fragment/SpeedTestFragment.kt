@@ -5,6 +5,7 @@ import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.navigation.fragment.findNavController
 import com.example.zongapp.R
 import com.example.zongapp.databinding.FragmentNetSpeedBinding
 import com.example.zongapp.databinding.FragmentSpeedTestBinding
@@ -31,6 +32,9 @@ class SpeedTestFragment : BaseFragment<FragmentSpeedTestBinding>() {
                 binding.lottieAnimation.playAnimation()
                 binding.startScan.text = getString(R.string.stop)
             }
+        }
+        binding.btnBack.setOnClickListener {
+            findNavController().popBackStack()
         }
     }
 

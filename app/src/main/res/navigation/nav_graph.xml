@@ -49,4 +49,8 @@
         android:id="@+id/dataUsageFragment"
         android:name="com.example.zongapp.features.ui.fragment.DataUsageFragment"
         tools:layout="@layout/fragment_data_usage"/>
+    <fragment
+        android:id="@+id/sImSignalFragment"
+        android:name="com.example.zongapp.features.ui.fragment.SImSignalFragment"
+        tools:layout="@layout/fragment_s_im_signal"/>
 </navigation>
