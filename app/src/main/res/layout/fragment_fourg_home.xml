@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.example.zongapp.features.ui.views.TitleLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    app:title="@string/_4g_lite_setting"
+    app:des="@string/manage_your_network_and_sim_easily"
+    android:layout_height="match_parent"
+    app:menuButton="@drawable/icon_setting"
+    tools:context=".features.ui.fragment.FourgHomeFragment">
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:orientation="vertical"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingVertical="@dimen/_10sdp"
+            android:paddingHorizontal="@dimen/_20sdp">
+
+            <include
+                android:id="@+id/item_FourG_Only"
+                layout="@layout/item_4g_setting"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_10sdp" />
+
+            <!-- First Row -->
+            <LinearLayout
+                android:layout_marginTop="@dimen/_10sdp"
+                android:orientation="horizontal"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+                <com.example.zongapp.features.ui.views.FourGHomeTileButton
+                    android:id="@+id/btn_signal_strength"
+                    android:layout_width="0dp"
+                    android:layout_marginEnd="@dimen/_10sdp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    app:fourG_title="@string/signal_strength"
+                    app:fourG_des="@string/check_sim_signal"
+                    app:fourG_icon="@drawable/icon_signal_strength"
+                    />
+                <com.example.zongapp.features.ui.views.FourGHomeTileButton
+                    android:id="@+id/btn_speed_test"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginStart="@dimen/_10sdp"
+                    app:fourG_title="@string/speed_test"
+                    app:fourG_des="@string/test_internet_speed"
+                    app:fourG_icon="@drawable/icon_speed"
+                    />
+            </LinearLayout>
+
+            <!-- Second Row -->
+            <LinearLayout
+                android:layout_marginTop="@dimen/_10sdp"
+                android:orientation="horizontal"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+                <com.example.zongapp.features.ui.views.FourGHomeTileButton
+                    android:id="@+id/btn_data_uses"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="@dimen/_10sdp"
+                    android:layout_weight="1"
+                    app:fourG_title="@string/data_uses"
+                    app:fourG_des="@string/monitor_data_usage"
+                    app:fourG_icon="@drawable/icon_data_usage"
+                    />
+                <com.example.zongapp.features.ui.views.FourGHomeTileButton
+                    android:id="@+id/btn_sim_info"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginStart="@dimen/_10sdp"
+                    app:fourG_title="@string/sim_info"
+                    app:fourG_des="@string/view_sim_details"
+                    app:fourG_icon="@drawable/icon_sim_info"
+                    />
+            </LinearLayout>
+
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_10sdp"
+                app:cardBackgroundColor="@color/white"
+                app:cardCornerRadius="@dimen/_15sdp"
+                app:cardElevation="0dp"
+                app:strokeColor="@color/card_stroke_cokor"
+                app:strokeWidth="1dp">
+
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:padding="@dimen/_10sdp">
+
+                    <com.google.android.material.card.MaterialCardView
+                        android:id="@+id/cvIcon"
+                        android:layout_width="@dimen/_36sdp"
+                        android:layout_height="@dimen/_36sdp"
+                        app:cardBackgroundColor="@color/fourG_item_color"
+                        app:cardCornerRadius="@dimen/_18sdp"
+                        app:cardElevation="0dp"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent">
+
+                        <TextView
+                            android:id="@+id/tvIconText"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center"
+                            android:fontFamily="@font/segoe_bold"
+                            android:text="@string/question_mark"
+                            android:textColor="@color/white"
+                            android:textSize="@dimen/_16ssp" />
+                    </com.google.android.material.card.MaterialCardView>
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/_12sdp"
+                        android:layout_marginEnd="@dimen/_10sdp"
+                        android:orientation="vertical"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintEnd_toStartOf="@id/arrowContainer"
+                        app:layout_constraintStart_toEndOf="@id/cvIcon"
+                        app:layout_constraintTop_toTopOf="parent">
+
+                        <TextView
+                            android:id="@+id/tvTitle"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/segoe_bold"
+                            android:text="@string/how_to_use"
+                            android:textSize="@dimen/_14ssp" />
+
+                        <TextView
+                            android:id="@+id/tvSubtitle"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/_2sdp"
+                            android:fontFamily="@font/segoe_regular"
+                            android:text="@string/step_by_step_guide"
+                            android:textColor="@color/text_color"
+                            android:textSize="@dimen/_10ssp" />
+                    </LinearLayout>
+
+                    <FrameLayout
+                        android:id="@+id/arrowContainer"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="@dimen/_10sdp"
+                        android:background="@drawable/bg_arrow_container"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintTop_toTopOf="parent">
+
+                        <ImageView
+                            android:layout_width="@dimen/_15sdp"
+                            android:layout_height="@dimen/_15sdp"
+                            android:layout_gravity="center"
+                            android:layout_margin="@dimen/_8sdp"
+                            android:src="@drawable/ic_chevron_right"
+                            app:tint="@color/primaryColor" />
+                    </FrameLayout>
+
+                </androidx.constraintlayout.widget.ConstraintLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+
+</com.example.zongapp.features.ui.views.TitleLayout>
