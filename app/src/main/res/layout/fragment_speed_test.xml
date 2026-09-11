@@ -68,8 +68,6 @@
         android:id="@+id/lottie_animation"
         android:layout_width="match_parent"
         app:lottie_colorFilter="@color/primaryColor"
-        app:lottie_autoPlay="true"
-        app:lottie_loop="true"
         android:layout_height="wrap_content"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"

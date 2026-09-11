@@ -7,8 +7,7 @@
     android:background="@color/backgroundColor"
     tools:context=".features.ui.fragment.SImSignalFragment">
 
-
-
+    <!-- Top Toolbar -->
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/toolBar"
         android:layout_width="match_parent"
@@ -22,6 +21,7 @@
             android:layout_height="@dimen/_36sdp"
             android:layout_marginStart="@dimen/_15sdp"
             android:background="@drawable/bg_arrow_container"
+            android:contentDescription="@string/app_name"
             android:padding="@dimen/_10sdp"
             android:rotation="180"
             android:src="@drawable/ic_chevron_right"
@@ -43,11 +43,12 @@
             app:layout_constraintTop_toTopOf="parent">
 
             <ImageView
-                android:layout_width="@dimen/_17sdp"
-                android:layout_height="@dimen/_17sdp"
+                android:layout_width="@dimen/_18sdp"
+                android:layout_height="@dimen/_18sdp"
                 android:layout_gravity="center"
                 android:layout_margin="@dimen/_6sdp"
-                android:src="@drawable/svg" />
+                android:contentDescription="@string/sim_signal_strength"
+                android:src="@drawable/ic_sim_signal_badge" />
         </com.google.android.material.card.MaterialCardView>
 
         <TextView
@@ -63,4 +64,169 @@
             app:layout_constraintStart_toEndOf="@+id/cvIcon"
             app:layout_constraintTop_toTopOf="parent" />
     </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <!-- Scrollable Content -->
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:fillViewport="true"
+        android:scrollbars="none"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/toolBar">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_horizontal"
+            android:orientation="vertical"
+            android:paddingBottom="@dimen/_25sdp">
+
+            <!-- SIM 1 Speedometer Gauge -->
+            <com.example.zongapp.features.ui.views.SimSignalGaugeView
+                android:id="@+id/gaugeSim1"
+                android:layout_width="@dimen/_190sdp"
+                android:layout_height="@dimen/_190sdp"
+                android:layout_marginTop="@dimen/_15sdp"
+                app:gauge_active="true"
+                app:gauge_display_text="15.000"
+                app:gauge_max_value="100.0"
+                app:gauge_value="15.0" />
+
+            <!-- SIM 1 Info Card -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/cardSim1"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="@dimen/_16sdp"
+                android:layout_marginTop="@dimen/_20sdp"
+                app:cardBackgroundColor="@color/white"
+                app:cardCornerRadius="@dimen/_18sdp"
+                app:cardElevation="0dp"
+                app:strokeColor="@color/card_stroke_color"
+                app:strokeWidth="1.5dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:padding="@dimen/_14sdp">
+
+                    <FrameLayout
+                        android:layout_width="@dimen/_42sdp"
+                        android:layout_height="@dimen/_42sdp"
+                        android:background="@drawable/bg_light_pink_rounded">
+
+                        <ImageView
+                            android:layout_width="@dimen/_20sdp"
+                            android:layout_height="@dimen/_20sdp"
+                            android:layout_gravity="center"
+                            android:contentDescription="@string/sim_1"
+                            android:src="@drawable/sim_slot_icon" />
+                    </FrameLayout>
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/_12sdp"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:id="@+id/tvSim1Title"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/segoe_bold"
+                            android:text="@string/sim_1_ufone"
+                            android:textColor="@color/onBackgroundMain"
+                            android:textSize="@dimen/_14ssp" />
+
+                        <TextView
+                            android:id="@+id/tvSim1Strength"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/_2sdp"
+                            android:fontFamily="@font/segoe_regular"
+                            android:text="@string/signal_strength_sample"
+                            android:textColor="@color/text_color"
+                            android:textSize="@dimen/_12ssp" />
+                    </LinearLayout>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- SIM 2 Inactive Speedometer Gauge -->
+            <com.example.zongapp.features.ui.views.SimSignalGaugeView
+                android:id="@+id/gaugeSim2"
+                android:layout_width="@dimen/_190sdp"
+                android:layout_height="@dimen/_190sdp"
+                android:layout_marginTop="@dimen/_25sdp"
+                app:gauge_active="false"
+                app:gauge_max_value="100.0"
+                app:gauge_value="0.0" />
+
+            <!-- SIM 2 Info Card -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/cardSim2"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="@dimen/_16sdp"
+                android:layout_marginTop="@dimen/_20sdp"
+                app:cardBackgroundColor="@color/white"
+                app:cardCornerRadius="@dimen/_18sdp"
+                app:cardElevation="0dp"
+                app:strokeColor="@color/card_stroke_color"
+                app:strokeWidth="1.5dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:padding="@dimen/_14sdp">
+
+                    <FrameLayout
+                        android:layout_width="@dimen/_42sdp"
+                        android:layout_height="@dimen/_42sdp"
+                        android:background="@drawable/bg_light_pink_rounded">
+
+                        <ImageView
+                            android:layout_width="@dimen/_20sdp"
+                            android:layout_height="@dimen/_20sdp"
+                            android:layout_gravity="center"
+                            android:contentDescription="@string/sim_2"
+                            android:src="@drawable/sim_slot_icon" />
+                    </FrameLayout>
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/_12sdp"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:id="@+id/tvSim2Title"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/segoe_bold"
+                            android:text="@string/sim_2"
+                            android:textColor="@color/onBackgroundMain"
+                            android:textSize="@dimen/_14ssp" />
+
+                        <TextView
+                            android:id="@+id/tvSim2Strength"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/_2sdp"
+                            android:fontFamily="@font/segoe_regular"
+                            android:text="@string/no_sim_available"
+                            android:textColor="@color/text_color"
+                            android:textSize="@dimen/_12ssp" />
+                    </LinearLayout>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+
 </androidx.constraintlayout.widget.ConstraintLayout>

@@ -30,6 +30,7 @@ class SpeedTestFragment : BaseFragment<FragmentSpeedTestBinding>() {
                 binding.startScan.text = getString(R.string.start)
             }else{
                 binding.lottieAnimation.playAnimation()
+                binding.lottieAnimation.loop(true)
                 binding.startScan.text = getString(R.string.stop)
             }
         }

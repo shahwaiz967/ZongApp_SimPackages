@@ -111,6 +111,12 @@
     <string name="date">Date</string>
     <string name="mobile">Mobile</string>
     <string name="wifi">Wifi</string>
-    <string name="sep_7_2026">Sep 7,2026</string>
-    <string name="sim_signal_strength"> <font color="#E6007E">Sim Signal</font> Strength</string>
+    <string name="sim_signal_strength"><font color="#E6007E">Sim Signal</font> Strength</string>
+    <string name="sim_1_ufone">SIM 1 (Ufone)</string>
+    <string name="signal_strength_sample">Signal Strength: -102 dBm</string>
+    <string name="signal_strength_dbm">Signal Strength: %1$d dBm</string>
+    <string name="sim_1_">SIM 1 (%1$s)</string>
+    <string name="sim_1_not_avalaible">SIM 1 (%1$s)</string>
+    <string name="sim_2_">SIM 2 (%1$s)</string>
+    <string name="sep_7_2020">Sep 7, 2020</string>
 </resources>

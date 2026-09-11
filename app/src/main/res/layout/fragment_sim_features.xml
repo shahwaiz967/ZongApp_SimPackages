@@ -123,6 +123,7 @@
                             app:layout_constraintTop_toTopOf="@id/ivSim1" />
 
                         <TextView
+                            android:id="@+id/sim1_header_name"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:fontFamily="@font/segoe_regular"
@@ -177,6 +178,7 @@
                                 android:textColor="@color/text_color"
                                 android:textSize="@dimen/_12ssp" />
                             <TextView
+                                android:id="@+id/sim1_C_Name"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:fontFamily="@font/segoe_bold"
@@ -213,6 +215,7 @@
                                 android:textColor="@color/text_color"
                                 android:textSize="@dimen/_12ssp" />
                             <TextView
+                                android:id="@+id/sim1_D_Name"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:fontFamily="@font/segoe_bold"

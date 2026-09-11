@@ -34,7 +34,7 @@ import androidx.lifecycle.withResumed
 import androidx.navigation.NavOptions
 import androidx.navigation.findNavController
 import androidx.navigation.fragment.findNavController
-import com.example.zongapp.features.ui.activity.MainActivity
+import com.example.zongapp.MainActivity
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
 import java.io.File
