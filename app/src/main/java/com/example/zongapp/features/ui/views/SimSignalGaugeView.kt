@@ -2,6 +2,7 @@ package com.example.zongapp.features.ui.views
 
 import android.animation.ValueAnimator
 import android.content.Context
+import android.graphics.BlurMaskFilter
 import android.graphics.Canvas
 import android.graphics.Color
 import android.graphics.Paint
@@ -45,10 +46,10 @@ class SimSignalGaugeView @JvmOverloads constructor(
         color = Color.parseColor("#FF2D7A")
     }
 
-    /*private val innerBorderPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+    private val innerBorderPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         style = Paint.Style.STROKE
-        color = Color.parseColor("#FFA7C399")
-    }*/
+        color = Color.parseColor("#FFA7C3")
+    }
 
     private val innerFillPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         style = Paint.Style.FILL
@@ -67,7 +68,14 @@ class SimSignalGaugeView @JvmOverloads constructor(
 
     private val haloPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         style = Paint.Style.STROKE
-        color = Color.argb(140, 255, 255, 255)
+        color = Color.WHITE
+        // The glow color (can be translucent)
+        maskFilter = BlurMaskFilter(15f, BlurMaskFilter.Blur.NORMAL)
+    }
+
+    private val haloFillPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        style = Paint.Style.FILL
+        color = Color.parseColor("#44FFFFFF") // Fill the inside
     }
 
     private val haloDotPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
@@ -83,6 +91,10 @@ class SimSignalGaugeView @JvmOverloads constructor(
     private val needlePivotPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         style = Paint.Style.FILL
         color = Color.WHITE
+    }
+    private val needlePivotShadowPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        style = Paint.Style.FILL
+        color = Color.parseColor("#66FFFFFF")
     }
 
     private val zeroTextPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
@@ -122,9 +134,14 @@ class SimSignalGaugeView @JvmOverloads constructor(
     }
 
     private val needlePath = Path()
-    private val textBounds = Rect()
 
     init {
+        // We'll calculate the shadow radius and blur mask filter size dynamically in dp
+        // It's also recommended to use setLayerType(LAYER_TYPE_SOFTWARE, null) for consistent blur rendering across different Android versions,
+        // especially when using BlurMaskFilter. However, note that software rendering can be slower.
+        // Let's add it for safety:
+        setLayerType(LAYER_TYPE_SOFTWARE, null)
+
         try {
             customTypeface = ResourcesCompat.getFont(context, R.font.segoe_bold)
         } catch (_: Exception) {
@@ -202,10 +219,12 @@ class SimSignalGaugeView @JvmOverloads constructor(
 
     private fun drawActiveGauge(canvas: Canvas, cx: Float, cy: Float, radius: Float) {
         val outerBorderWidth = dpToPx(7f)
+        val innerBorderWidth = dpToPx(4f)
         val dialRadius = radius - outerBorderWidth / 2f
+        val innerDialRadius = radius - outerBorderWidth - innerBorderWidth / 2f
 
         // 1. Inner Circle Gradient Fill
-        val innerFillRadius = radius - outerBorderWidth
+        val innerFillRadius = radius - outerBorderWidth - innerBorderWidth
         innerFillPaint.shader = RadialGradient(
             cx, cy - innerFillRadius * 0.2f,
             innerFillRadius * 1.15f,
@@ -219,8 +238,9 @@ class SimSignalGaugeView @JvmOverloads constructor(
         outerBorderPaint.strokeWidth = outerBorderWidth
         canvas.drawCircle(cx, cy, dialRadius, outerBorderPaint)
 
-        /*innerBorderPaint.strokeWidth = outerBorderWidth
-        canvas.drawCircle(0.50F, 0.50F, dialRadius, innerBorderPaint)*/
+        // 2b. Secondary Inner Border Ring
+        innerBorderPaint.strokeWidth = innerBorderWidth
+        canvas.drawCircle(cx, cy, innerDialRadius, innerBorderPaint)
 
         // 3. Subtle Inner Concentric Track
         val trackRadius = radius * 0.77f
@@ -235,6 +255,7 @@ class SimSignalGaugeView @JvmOverloads constructor(
 
         for (i in 0 until tickCount) {
             val angleDeg = startAngle + (i.toFloat() / (tickCount - 1)) * sweepAngle
+            val angleDegPnt = angleDeg
             val angleRad = Math.toRadians(angleDeg.toDouble())
 
             val x1 = (cx + tickInnerRadius * cos(angleRad)).toFloat()
@@ -255,12 +276,19 @@ class SimSignalGaugeView @JvmOverloads constructor(
         val haloX = (cx + indicatorRadius * cos(needleAngleRad)).toFloat()
         val haloY = (cy + indicatorRadius * sin(needleAngleRad)).toFloat()
 
-        haloPaint.strokeWidth = dpToPx(2.5f)
-        canvas.drawCircle(haloX, haloY, dpToPx(7f), haloPaint)
-        canvas.drawCircle(haloX, haloY, dpToPx(3.2f), haloDotPaint)
+        // 5a. Draw filled glowing inner circle
+        canvas.drawCircle(haloX, haloY, dpToPx(12f), haloFillPaint) // Fills inside of halo
+
+        // 5b. Draw large halo outline with blur (glow effect)
+        haloPaint.strokeWidth = dpToPx(3.5f) // Adjust thickness of halo ring
+        canvas.drawCircle(haloX, haloY, dpToPx(12f), haloPaint)
+
+        // 5c. Draw smaller solid white dot on top
+        canvas.drawCircle(haloX, haloY, dpToPx(5f), haloDotPaint)
 
         // 6. Needle Pointer
-        val pivotRadius = radius * 0.16f
+        val pivotRadius = radius * 0.14f
+        val pivotShadowRadius = radius * 0.22f
         val needleLength = radius * 0.70f
 
         needlePath.reset()
@@ -285,6 +313,7 @@ class SimSignalGaugeView @JvmOverloads constructor(
 
         // 7. Center Pivot Circle
         canvas.drawCircle(cx, cy, pivotRadius, needlePivotPaint)
+        canvas.drawCircle(cx ,cy,pivotShadowRadius,needlePivotShadowPaint)
 
         // 8. "0" Label (Bottom Left)
         zeroTextPaint.textSize = spToPx(13f)

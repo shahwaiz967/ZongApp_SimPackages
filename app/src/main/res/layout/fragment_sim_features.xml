@@ -252,6 +252,7 @@
                                 android:textColor="@color/text_color"
                                 android:textSize="@dimen/_12ssp" />
                             <TextView
+                                android:id="@+id/sim1_country"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:fontFamily="@font/segoe_bold"
@@ -288,6 +289,7 @@
                                 android:textColor="@color/text_color"
                                 android:textSize="@dimen/_12ssp" />
                             <TextView
+                                android:id="@+id/sim1_MCC"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:fontFamily="@font/segoe_bold"
@@ -324,6 +326,7 @@
                                 android:textColor="@color/text_color"
                                 android:textSize="@dimen/_12ssp" />
                             <TextView
+                                android:id="@+id/sim1_MNC"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:fontFamily="@font/segoe_bold"
@@ -360,6 +363,7 @@
                                 android:textColor="@color/text_color"
                                 android:textSize="@dimen/_12ssp" />
                             <TextView
+                                android:id="@+id/sim1_slot_index"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:fontFamily="@font/segoe_bold"
@@ -396,6 +400,7 @@
                                 android:textColor="@color/text_color"
                                 android:textSize="@dimen/_12ssp" />
                             <TextView
+                                android:id="@+id/sim1_subscription_ID"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:fontFamily="@font/segoe_bold"
@@ -432,6 +437,7 @@
                                 android:textColor="@color/text_color"
                                 android:textSize="@dimen/_12ssp" />
                             <TextView
+                                android:id="@+id/sim1_Roaming"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:fontFamily="@font/segoe_bold"
@@ -493,6 +499,7 @@
                             app:layout_constraintTop_toTopOf="@id/ivSim2" />
 
                         <TextView
+                            android:id="@+id/sim2_header_name"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:fontFamily="@font/segoe_regular"
@@ -516,13 +523,318 @@
                             app:layout_constraintTop_toTopOf="parent" />
                     </androidx.constraintlayout.widget.ConstraintLayout>
 
+                    <!-- SIM 2 Body (Details) -->
+                    <LinearLayout
+                        android:id="@+id/sim2_details"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:paddingHorizontal="@dimen/_12sdp"
+                        android:visibility="gone">
+
+                        <!-- Carrier Name -->
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal"
+                            android:paddingVertical="@dimen/_10sdp">
+                            <ImageView
+                                android:layout_width="@dimen/_32sdp"
+                                android:layout_height="@dimen/_32sdp"
+                                android:background="@drawable/bg_light_pink_circle"
+                                android:padding="@dimen/_8sdp"
+                                android:src="@drawable/carrier_name_icon"
+                                app:tint="@color/primaryColor" />
+                            <TextView
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="@dimen/_12sdp"
+                                android:layout_weight="1"
+                                android:fontFamily="@font/segoe_regular"
+                                android:text="@string/carrier_name"
+                                android:textColor="@color/text_color"
+                                android:textSize="@dimen/_12ssp" />
+                            <TextView
+                                android:id="@+id/sim2_C_Name"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:fontFamily="@font/segoe_bold"
+                                android:text="@string/ufone"
+                                android:textColor="@color/onBackgroundMain"
+                                android:textSize="@dimen/_12ssp" />
+                        </LinearLayout>
+                        <View
+                            android:layout_width="match_parent"
+                            android:layout_height="1dp"
+                            android:background="@color/card_stroke_color" />
+
+                        <!-- Display Name -->
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal"
+                            android:paddingVertical="@dimen/_10sdp">
+                            <ImageView
+                                android:layout_width="@dimen/_32sdp"
+                                android:layout_height="@dimen/_32sdp"
+                                android:background="@drawable/bg_light_pink_circle"
+                                android:padding="@dimen/_8sdp"
+                                android:src="@drawable/display_name_icon"
+                                app:tint="@color/primaryColor" />
+                            <TextView
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="@dimen/_12sdp"
+                                android:layout_weight="1"
+                                android:fontFamily="@font/segoe_regular"
+                                android:text="@string/display_name"
+                                android:textColor="@color/text_color"
+                                android:textSize="@dimen/_12ssp" />
+                            <TextView
+                                android:id="@+id/sim2_D_Name"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:fontFamily="@font/segoe_bold"
+                                android:text="@string/ufone"
+                                android:textColor="@color/onBackgroundMain"
+                                android:textSize="@dimen/_12ssp" />
+                        </LinearLayout>
+                        <View
+                            android:layout_width="match_parent"
+                            android:layout_height="1dp"
+                            android:background="@color/card_stroke_color" />
+
+                        <!-- Country ISO -->
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal"
+                            android:paddingVertical="@dimen/_10sdp">
+                            <ImageView
+                                android:layout_width="@dimen/_32sdp"
+                                android:layout_height="@dimen/_32sdp"
+                                android:background="@drawable/bg_light_pink_circle"
+                                android:padding="@dimen/_8sdp"
+                                android:src="@drawable/country_icon"
+                                app:tint="@color/primaryColor" />
+                            <TextView
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="@dimen/_12sdp"
+                                android:layout_weight="1"
+                                android:fontFamily="@font/segoe_regular"
+                                android:text="@string/country_iso"
+                                android:textColor="@color/text_color"
+                                android:textSize="@dimen/_12ssp" />
+                            <TextView
+                                android:id="@+id/sim2_country"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:fontFamily="@font/segoe_bold"
+                                android:text="@string/pk"
+                                android:textColor="@color/onBackgroundMain"
+                                android:textSize="@dimen/_12ssp" />
+                        </LinearLayout>
+                        <View
+                            android:layout_width="match_parent"
+                            android:layout_height="1dp"
+                            android:background="@color/card_stroke_color" />
+
+                        <!-- MCC -->
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal"
+                            android:paddingVertical="@dimen/_10sdp">
+                            <ImageView
+                                android:layout_width="@dimen/_32sdp"
+                                android:layout_height="@dimen/_32sdp"
+                                android:background="@drawable/bg_light_pink_circle"
+                                android:padding="@dimen/_8sdp"
+                                android:src="@drawable/mnc_icon"
+                                app:tint="@color/primaryColor" />
+                            <TextView
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="@dimen/_12sdp"
+                                android:layout_weight="1"
+                                android:fontFamily="@font/segoe_regular"
+                                android:text="@string/mcc"
+                                android:textColor="@color/text_color"
+                                android:textSize="@dimen/_12ssp" />
+                            <TextView
+                                android:id="@+id/sim2_MCC"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:fontFamily="@font/segoe_bold"
+                                android:text="@string/val_410"
+                                android:textColor="@color/onBackgroundMain"
+                                android:textSize="@dimen/_12ssp" />
+                        </LinearLayout>
+                        <View
+                            android:layout_width="match_parent"
+                            android:layout_height="1dp"
+                            android:background="@color/card_stroke_color" />
+
+                        <!-- MNC -->
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal"
+                            android:paddingVertical="@dimen/_10sdp">
+                            <ImageView
+                                android:layout_width="@dimen/_32sdp"
+                                android:layout_height="@dimen/_32sdp"
+                                android:background="@drawable/bg_light_pink_circle"
+                                android:padding="@dimen/_8sdp"
+                                android:src="@drawable/mnc_icon"
+                                app:tint="@color/primaryColor" />
+                            <TextView
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="@dimen/_12sdp"
+                                android:layout_weight="1"
+                                android:fontFamily="@font/segoe_regular"
+                                android:text="@string/mnc"
+                                android:textColor="@color/text_color"
+                                android:textSize="@dimen/_12ssp" />
+                            <TextView
+                                android:id="@+id/sim2_MNC"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:fontFamily="@font/segoe_bold"
+                                android:text="@string/val_03"
+                                android:textColor="@color/onBackgroundMain"
+                                android:textSize="@dimen/_12ssp" />
+                        </LinearLayout>
+                        <View
+                            android:layout_width="match_parent"
+                            android:layout_height="1dp"
+                            android:background="@color/card_stroke_color" />
+
+                        <!-- Sim Slot Index -->
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal"
+                            android:paddingVertical="@dimen/_10sdp">
+                            <ImageView
+                                android:layout_width="@dimen/_32sdp"
+                                android:layout_height="@dimen/_32sdp"
+                                android:background="@drawable/bg_light_pink_circle"
+                                android:padding="@dimen/_8sdp"
+                                android:src="@drawable/sim_slot_icon"
+                                app:tint="@color/primaryColor" />
+                            <TextView
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="@dimen/_12sdp"
+                                android:layout_weight="1"
+                                android:fontFamily="@font/segoe_regular"
+                                android:text="@string/sim_slot_index"
+                                android:textColor="@color/text_color"
+                                android:textSize="@dimen/_12ssp" />
+                            <TextView
+                                android:id="@+id/sim2_slot_index"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:fontFamily="@font/segoe_bold"
+                                android:text="@string/val_0"
+                                android:textColor="@color/onBackgroundMain"
+                                android:textSize="@dimen/_12ssp" />
+                        </LinearLayout>
+                        <View
+                            android:layout_width="match_parent"
+                            android:layout_height="1dp"
+                            android:background="@color/card_stroke_color" />
+
+                        <!-- Subscription ID -->
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal"
+                            android:paddingVertical="@dimen/_10sdp">
+                            <ImageView
+                                android:layout_width="@dimen/_32sdp"
+                                android:layout_height="@dimen/_32sdp"
+                                android:background="@drawable/bg_light_pink_circle"
+                                android:padding="@dimen/_8sdp"
+                                android:src="@drawable/subscription_icon"
+                                app:tint="@color/primaryColor" />
+                            <TextView
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="@dimen/_12sdp"
+                                android:layout_weight="1"
+                                android:fontFamily="@font/segoe_regular"
+                                android:text="@string/subscription_id"
+                                android:textColor="@color/text_color"
+                                android:textSize="@dimen/_12ssp" />
+                            <TextView
+                                android:id="@+id/sim2_subscription_ID"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:fontFamily="@font/segoe_bold"
+                                android:text="@string/val_1"
+                                android:textColor="@color/onBackgroundMain"
+                                android:textSize="@dimen/_12ssp" />
+                        </LinearLayout>
+                        <View
+                            android:layout_width="match_parent"
+                            android:layout_height="1dp"
+                            android:background="@color/card_stroke_color" />
+
+                        <!-- Roaming -->
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal"
+                            android:paddingVertical="@dimen/_10sdp">
+                            <ImageView
+                                android:layout_width="@dimen/_32sdp"
+                                android:layout_height="@dimen/_32sdp"
+                                android:background="@drawable/bg_light_pink_circle"
+                                android:padding="@dimen/_8sdp"
+                                android:src="@drawable/roaming_icon"
+                                app:tint="@color/primaryColor" />
+                            <TextView
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="@dimen/_12sdp"
+                                android:layout_weight="1"
+                                android:fontFamily="@font/segoe_regular"
+                                android:text="@string/roaming"
+                                android:textColor="@color/text_color"
+                                android:textSize="@dimen/_12ssp" />
+                            <TextView
+                                android:id="@+id/sim2_Roaming"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:fontFamily="@font/segoe_bold"
+                                android:text="@string/no"
+                                android:textColor="@color/onBackgroundMain"
+                                android:textSize="@dimen/_12ssp" />
+                        </LinearLayout>
+
+                    </LinearLayout>
+
                     <!-- SIM 2 Body (Empty State) -->
                     <LinearLayout
+                        android:id="@+id/sim2_empty"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:gravity="center"
                         android:orientation="vertical"
-                        android:paddingVertical="@dimen/_40sdp">
+                        android:paddingVertical="@dimen/_40sdp"
+                        android:visibility="visible">
 
                         <androidx.constraintlayout.widget.ConstraintLayout
                             android:layout_width="wrap_content"

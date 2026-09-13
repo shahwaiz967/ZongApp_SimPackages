@@ -3,6 +3,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="@color/white"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     tools:context=".features.ui.fragment.DataUsageFragment">
 
@@ -117,6 +118,7 @@
                     android:src="@drawable/date_icon" />
 
                 <TextView
+                    android:textSize="@dimen/_8ssp"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="@dimen/_5sdp"
@@ -140,6 +142,7 @@
                     android:src="@drawable/mobile_data_icon" />
 
                 <TextView
+                    android:textSize="@dimen/_8ssp"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="@dimen/_5sdp"
@@ -163,6 +166,7 @@
                     android:src="@drawable/wifi_icon" />
 
                 <TextView
+                    android:textSize="@dimen/_8ssp"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="@dimen/_5sdp"
@@ -177,6 +181,7 @@
     </com.google.android.material.card.MaterialCardView>
 
     <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rv_data_usage"
         android:layout_margin="@dimen/_10sdp"
         android:layout_width="match_parent"
         tools:listitem="@layout/item_data_usage"
@@ -235,8 +240,10 @@
             </LinearLayout>
 
             <TextView
+                android:id="@+id/tv_total_mobile_data"
                 android:gravity="center"
                 android:layout_width="0dp"
+                android:textSize="@dimen/_8ssp"
                 android:layout_weight="1"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="@dimen/_5sdp"
@@ -244,7 +251,9 @@
                 android:text="0.00 MB" />
 
             <TextView
+                android:id="@+id/tv_total_wifi_data"
                 android:gravity="center"
+                android:textSize="@dimen/_8ssp"
                 android:layout_width="0dp"
                 android:layout_weight="1"
                 android:layout_height="wrap_content"
