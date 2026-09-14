@@ -5,6 +5,7 @@ import android.os.Handler
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.navigation.NavOptions
 import com.example.zongapp.R
 import com.example.zongapp.data.utils.safeNavigate
 import com.example.zongapp.databinding.FragmentSplashBinding
@@ -12,7 +13,7 @@ import com.example.zongapp.features.ui.base.BaseFragment
 
 
 class SplashFragment : BaseFragment<FragmentSplashBinding>() {
-    private var progress =0
+    private var progress = 0
     private var progressComplete = false
 
     override fun binLayout(
@@ -28,7 +29,7 @@ class SplashFragment : BaseFragment<FragmentSplashBinding>() {
         startAnimation()
     }
 
-    private fun startAnimation(){
+    private fun startAnimation() {
         val handler = Handler()
         val intervalMs = 6000L / 100
 
@@ -42,7 +43,9 @@ class SplashFragment : BaseFragment<FragmentSplashBinding>() {
 
                 } else {
                     progressComplete = true
-                   safeNavigate(R.id.homeFragment)
+                    safeNavigate(R.id.homeFragment, navOptions = NavOptions.Builder().apply {
+                        setPopUpTo(R.id.splashFragment, inclusive = true)
+                    }.build())
                 }
             }
 

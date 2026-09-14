@@ -4,6 +4,8 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.activity.OnBackPressedCallback
+import androidx.activity.addCallback
 import com.example.zongapp.R
 import com.example.zongapp.data.utils.safeNavigate
 import com.example.zongapp.databinding.FragmentHomeBinding
@@ -22,6 +24,13 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         setUpListeners()
+        activity?.onBackPressedDispatcher?.addCallback(
+            viewLifecycleOwner,
+            onBackPressedCallback = object : OnBackPressedCallback(true) {
+                override fun handleOnBackPressed() {
+
+                }
+            })
     }
 
 
@@ -67,22 +76,22 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>() {
 
             advanceBalance.setOnClickListener {
                 safeNavigate(R.id.quickToolsFragment, args = Bundle().apply {
-                    putInt(QuickToolsFragment.QUICKTOOL_KEY,1)
+                    putInt(QuickToolsFragment.QUICKTOOL_KEY, 1)
                 })
             }
             balanceCheck.setOnClickListener {
                 safeNavigate(R.id.quickToolsFragment, args = Bundle().apply {
-                    putInt(QuickToolsFragment.QUICKTOOL_KEY,2)
+                    putInt(QuickToolsFragment.QUICKTOOL_KEY, 2)
                 })
             }
             mbCheck.setOnClickListener {
                 safeNavigate(R.id.quickToolsFragment, args = Bundle().apply {
-                    putInt(QuickToolsFragment.QUICKTOOL_KEY,3)
+                    putInt(QuickToolsFragment.QUICKTOOL_KEY, 3)
                 })
             }
             emergencyNumbers.setOnClickListener {
                 safeNavigate(R.id.quickToolsFragment, args = Bundle().apply {
-                    putInt(QuickToolsFragment.QUICKTOOL_KEY,4)
+                    putInt(QuickToolsFragment.QUICKTOOL_KEY, 4)
                 })
             }
             freeMb.setOnClickListener {
@@ -92,7 +101,6 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>() {
             saveBalance.setOnClickListener {
                 safeNavigate(R.id.saveBalanceFragment)
             }
-
 
 
         }

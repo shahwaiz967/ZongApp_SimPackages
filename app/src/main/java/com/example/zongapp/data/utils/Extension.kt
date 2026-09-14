@@ -269,9 +269,26 @@ fun Activity.keepScreenActive() {
 }
 
 fun Fragment.safeNavigate(id: Int, args: Bundle? = null, navOptions: NavOptions? = null) {
+    val builder = NavOptions.Builder()
+    if (navOptions != null) {
+        builder.setPopUpTo(navOptions.popUpToId, navOptions.isPopUpToInclusive(), navOptions.shouldPopUpToSaveState())
+        builder.setLaunchSingleTop(navOptions.shouldLaunchSingleTop())
+        builder.setRestoreState(navOptions.shouldRestoreState())
+        
+        builder.setEnterAnim(if (navOptions.enterAnim != -1) navOptions.enterAnim else com.example.zongapp.R.anim.slide_in_right)
+        builder.setExitAnim(if (navOptions.exitAnim != -1) navOptions.exitAnim else com.example.zongapp.R.anim.slide_out_left)
+        builder.setPopEnterAnim(if (navOptions.popEnterAnim != -1) navOptions.popEnterAnim else com.example.zongapp.R.anim.slide_in_left)
+        builder.setPopExitAnim(if (navOptions.popExitAnim != -1) navOptions.popExitAnim else com.example.zongapp.R.anim.slide_out_right)
+    } else {
+        builder.setEnterAnim(com.example.zongapp.R.anim.slide_in_right)
+            .setExitAnim(com.example.zongapp.R.anim.slide_out_left)
+            .setPopEnterAnim(com.example.zongapp.R.anim.slide_in_left)
+            .setPopExitAnim(com.example.zongapp.R.anim.slide_out_right)
+    }
+    
     try {
         runWhenResumed {
-            findNavController().navigate(id, args, navOptions)
+            findNavController().navigate(id, args, builder.build())
         }
     } catch (e: IllegalArgumentException) {
         Log.e("safeNavigate", "Navigation failed: destination not found. ${e.message}")
@@ -280,13 +297,6 @@ fun Fragment.safeNavigate(id: Int, args: Bundle? = null, navOptions: NavOptions?
     }
 }
 
-fun View.safeNavigate(id: Int, args: Bundle? = null, navOptions: NavOptions? = null) {
-    try {
-        findNavController().navigate(id, args, navOptions)
-    } catch (e: Exception) {
-        Log.e("safeNavigate", "Navigation failed: ${e.message}")
-    }
-}
 
 /*
 inline fun <reified T> T.toJson(): String {
