@@ -58,4 +58,16 @@
         android:name="com.example.zongapp.features.ui.fragment.QuickToolsFragment"
         tools:layout="@layout/fragment_quick_tools"/>
 
+   <fragment
+       android:id="@+id/freeMBFragment"
+       android:name="com.example.zongapp.features.ui.fragment.FreeMBFragment"
+       tools:layout="@layout/fragment_free_m_b"
+       />
+
+    <fragment
+        android:id="@+id/saveBalanceFragment"
+        android:name="com.example.zongapp.features.ui.fragment.SaveBalanceFragment"
+        tools:layout="@layout/fragment_save_balance"/>
+
+
 </navigation>

@@ -85,6 +85,13 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>() {
                     putInt(QuickToolsFragment.QUICKTOOL_KEY,4)
                 })
             }
+            freeMb.setOnClickListener {
+                safeNavigate(R.id.freeMBFragment)
+            }
+
+            saveBalance.setOnClickListener {
+                safeNavigate(R.id.saveBalanceFragment)
+            }
 
 
 

@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">ZongApp</string>
+    <string name="app_name">SIM Package Guide</string>
     <!-- TODO: Remove or change this placeholder text -->
     <string name="hello_blank_fragment">Hello blank fragment</string>
     <string name="z_packages"> <font color="#E6007E">Z...</font>Packages</string>
@@ -119,4 +119,9 @@
     <string name="sim_1_not_avalaible">SIM 1 (%1$s)</string>
     <string name="sim_2_">SIM 2 (%1$s)</string>
     <string name="sep_7_2020">Sep 7, 2020</string>
+    <string name="zong_balance_save">Zong Balance Save</string>
+    <string name="dial_4004_to_activate_balance_save_and_prevent_balance_deduction_after_your_internet_bundle_expires_activate_dial_4004_select_prepaid_postpaid_confirm">Dial *4004# to activate Balance Save and prevent balance deduction after your internet bundle expires.Activate: Dial *4004# → Select Prepaid/Postpaid → Confirm.</string>
+    <string name="enter_prepaid_code">Enter Prepaid Code</string>
+    <string name="prepaid">Prepaid</string>
+    <string name="postpaid">Postpaid</string>
 </resources>

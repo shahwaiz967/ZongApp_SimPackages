@@ -2,6 +2,8 @@ plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.ksp)
     alias(libs.plugins.hilt.android)
+    alias(libs.plugins.google.gms.google.services)
+    alias(libs.plugins.google.firebase.crashlytics)
 }
 
 android {
@@ -13,7 +15,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.example.zongapp"
+        applicationId = "com.arsalhub.simpackages"
         minSdk = 24
         targetSdk = 36
         versionCode = 1
@@ -21,7 +23,7 @@ android {
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
-    base.archivesName.set("Zong_App${defaultConfig.versionName}")
+    base.archivesName.set("SIM Package Guide${defaultConfig.versionName}")
 
     buildTypes {
         release {
@@ -30,8 +32,8 @@ android {
             }
         }
         debug {
-            isMinifyEnabled = false
-            isShrinkResources = false
+            isMinifyEnabled = true
+            isShrinkResources = true
         }
     }
     compileOptions {
@@ -50,7 +52,11 @@ dependencies {
     implementation(libs.androidx.browser)
     implementation(libs.androidx.constraintlayout)
     implementation(libs.androidx.core.ktx)
+    implementation(libs.firebase.analytics)
+    implementation(libs.firebase.config)
+    implementation(libs.firebase.crashlytics)
     implementation(libs.firebase.crashlytics.buildtools)
+    implementation(libs.firebase.inappmessaging.display)
     implementation(libs.material)
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.espresso.core)

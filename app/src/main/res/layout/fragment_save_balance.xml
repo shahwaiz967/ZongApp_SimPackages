@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.example.zongapp.features.ui.views.TitleLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    app:title="Save Balance"
+    tools:context=".features.ui.fragment.SaveBalanceFragment">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp"
+            app:cardCornerRadius="@dimen/_12sdp"
+            app:strokeWidth="2dp"
+            app:strokeColor="@color/card_stroke_cokor"
+            app:cardUseCompatPadding="true">
+
+            <LinearLayout
+                android:background="@color/white"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="20dp">
+
+                <!-- Title -->
+                <TextView
+                    android:textColor="@color/primaryColor"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/zong_balance_save"
+                    android:textSize="@dimen/_16ssp"
+                    android:fontFamily="@font/segoe_bold" />
+
+                <!-- Description -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/_10sdp"
+                    android:text="@string/dial_4004_to_activate_balance_save_and_prevent_balance_deduction_after_your_internet_bundle_expires_activate_dial_4004_select_prepaid_postpaid_confirm"
+                    android:textSize="@dimen/_10ssp"
+                    android:lineSpacingExtra="@dimen/_2sdp" />
+
+
+
+                <!-- Instruction -->
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/etCode"
+                    android:layout_marginTop="@dimen/_15sdp"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:padding="@dimen/_10sdp"
+                    android:hint="@string/enter_prepaid_code"
+                    android:textSize="@dimen/_12ssp"
+                    android:gravity="start" />
+
+                <RadioGroup
+                    android:id="@+id/radioGroupType"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/_5sdp"
+                    android:orientation="horizontal">
+
+                    <RadioButton
+                        android:id="@+id/radioBtnPrepaid"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="@string/prepaid" />
+
+                    <RadioButton
+                        android:id="@+id/radioBtnPostpaid"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="@string/postpaid" />
+
+                </RadioGroup>
+
+
+
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnPostpaid"
+                    android:layout_width="match_parent"
+                    android:layout_height="52dp"
+                    android:text="Confirm"
+                    android:textAllCaps="false"
+                    android:textColor="@color/white"
+                    android:textSize="@dimen/_14ssp"
+                    android:fontFamily="@font/segoe_bold" />
+
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+    </LinearLayout>
+
+</com.example.zongapp.features.ui.views.TitleLayout>

@@ -3,6 +3,7 @@ package com.example.zongapp.features.ui.fragment
 import android.annotation.SuppressLint
 import android.content.Context
 import android.os.Bundle
+import android.telephony.SubscriptionManager
 import android.telephony.TelephonyManager
 import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
@@ -11,7 +12,6 @@ import android.view.ViewGroup
 import android.widget.Toast
 import androidx.navigation.fragment.findNavController
 import com.example.zongapp.R
-import com.example.zongapp.databinding.FragmentNetSpeedBinding
 import com.example.zongapp.databinding.FragmentSpeedTestBinding
 import com.example.zongapp.features.ui.base.BaseFragment
 import kotlinx.coroutines.CoroutineScope
@@ -19,7 +19,6 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.net.URL
-import java.util.logging.Handler
 
 
 class SpeedTestFragment : BaseFragment<FragmentSpeedTestBinding>() {
@@ -70,13 +69,29 @@ class SpeedTestFragment : BaseFragment<FragmentSpeedTestBinding>() {
         binding.serverText.text = "Server: Loading..."
     }
 
-    private fun showServer(){
-        val telephonyManager = requireContext().getSystemService(Context.TELEPHONY_SERVICE) as TelephonyManager
-        val server = telephonyManager.networkOperatorName
+    @SuppressLint("MissingPermission")
+    private fun showServer() {
+        val subscriptionManager =
+            requireContext().getSystemService(Context.TELEPHONY_SUBSCRIPTION_SERVICE) as SubscriptionManager
+        val activeSubscriptions = try {
+            subscriptionManager.activeSubscriptionInfoList
+        } catch (e: Exception) {
+            null
+        }
 
-        binding.serverText.text = if (server.isNotEmpty()) "Server: $server" else "Server: Not Available"
+        if (!activeSubscriptions.isNullOrEmpty()) {
+            val servers = activeSubscriptions.mapIndexed { index, info ->
+                if (activeSubscriptions.size > 1) "SIM ${index + 1}: ${info.carrierName}" else info.carrierName.toString()
+            }.joinToString(" | ")
+            binding.serverText.text = "Server: $servers"
+        } else {
+            val telephonyManager =
+                requireContext().getSystemService(Context.TELEPHONY_SERVICE) as TelephonyManager
+            val server = telephonyManager.networkOperatorName
 
-        stopAnimation()
+            binding.serverText.text =
+                if (server.isNotEmpty()) "Server: $server" else "Server: Not Available"
+        }
     }
 
     private fun showIp(){
