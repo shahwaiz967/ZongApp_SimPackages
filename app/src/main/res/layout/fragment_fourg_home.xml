@@ -6,7 +6,6 @@
     app:title="@string/_4g_lite_setting"
     app:des="@string/manage_your_network_and_sim_easily"
     android:layout_height="match_parent"
-    app:menuButton="@drawable/icon_setting"
     tools:context=".features.ui.fragment.FourgHomeFragment">
 
     <androidx.core.widget.NestedScrollView
@@ -85,6 +84,7 @@
             </LinearLayout>
 
             <com.google.android.material.card.MaterialCardView
+                android:id="@+id/btn_How_to_use"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/_10sdp"

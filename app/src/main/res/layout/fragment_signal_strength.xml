@@ -5,7 +5,6 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     app:des="@string/optimize_your_network_for_better_speed"
-    app:menuButton="@drawable/setting_fill_icon"
     app:title="@string/_4g_settings"
     tools:context=".features.ui.fragment.FourgHomeFragment">
 
@@ -23,6 +22,7 @@
             android:paddingHorizontal="@dimen/_10sdp">
 
             <FrameLayout
+                android:id="@+id/fourGButton"
                 android:layout_width="@dimen/_160sdp"
                 android:layout_height="@dimen/_160sdp"
                 android:layout_marginTop="@dimen/_20sdp"
@@ -42,6 +42,7 @@
                         android:src="@drawable/fourg_wifi_icon" />
 
                     <TextView
+                        android:id="@+id/tvSpeedValue"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:fontFamily="@font/segoe_bold"

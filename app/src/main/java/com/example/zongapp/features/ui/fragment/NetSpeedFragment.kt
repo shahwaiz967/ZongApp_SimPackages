@@ -8,12 +8,13 @@ import com.example.zongapp.R
 import com.example.zongapp.databinding.FragmentNetSpeedBinding
 import com.example.zongapp.features.ui.base.BaseFragment
 import com.example.zongapp.features.viewmodel.NetSpeedViewModel
+import org.koin.androidx.viewmodel.ext.android.activityViewModel
 import org.koin.androidx.viewmodel.ext.android.viewModel
 import java.util.Locale
 
 class NetSpeedFragment : BaseFragment<FragmentNetSpeedBinding>() {
 
-   private val viewModel : NetSpeedViewModel by viewModel()
+   private val viewModel : NetSpeedViewModel by activityViewModel()
 
     override fun binLayout(
         inflater: LayoutInflater,
@@ -25,18 +26,13 @@ class NetSpeedFragment : BaseFragment<FragmentNetSpeedBinding>() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        
-        setupListeners()
-        observeViewModel()
-    }
-
-    private fun setupListeners() {
-
 
         binding.btnStart.setOnClickListener {
             viewModel.startSpeedTest()
         }
+        observeViewModel()
     }
+
 
     private fun observeViewModel() {
         viewModel.currentSpeed.observe(viewLifecycleOwner) { speed ->

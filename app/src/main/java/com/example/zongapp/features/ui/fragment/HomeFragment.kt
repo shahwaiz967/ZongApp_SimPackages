@@ -65,6 +65,29 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>() {
                 safeNavigate(R.id.fourGFragment)
             }
 
+            advanceBalance.setOnClickListener {
+                safeNavigate(R.id.quickToolsFragment, args = Bundle().apply {
+                    putInt(QuickToolsFragment.QUICKTOOL_KEY,1)
+                })
+            }
+            balanceCheck.setOnClickListener {
+                safeNavigate(R.id.quickToolsFragment, args = Bundle().apply {
+                    putInt(QuickToolsFragment.QUICKTOOL_KEY,2)
+                })
+            }
+            mbCheck.setOnClickListener {
+                safeNavigate(R.id.quickToolsFragment, args = Bundle().apply {
+                    putInt(QuickToolsFragment.QUICKTOOL_KEY,3)
+                })
+            }
+            emergencyNumbers.setOnClickListener {
+                safeNavigate(R.id.quickToolsFragment, args = Bundle().apply {
+                    putInt(QuickToolsFragment.QUICKTOOL_KEY,4)
+                })
+            }
+
+
+
         }
     }
 

@@ -88,6 +88,13 @@ fun Activity.removeBlur() {
     }
 }
 
+fun Context.privacyPolicy(){
+    val intent = Intent(Intent.ACTION_VIEW)
+    intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK
+    intent.data = Uri.parse("https://arsalhubp.blogspot.com/p/privacy-policy-sim-package-guide.html")
+    startActivity(intent)
+}
+
 
 
 fun Int.toDp(context: Context): Int {

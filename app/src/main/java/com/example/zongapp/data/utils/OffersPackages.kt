@@ -2872,11 +2872,57 @@ object OffersPackages {
         return productList
     }
 
+    fun advanceBalance() : List<DevicePackage>{
+        val productList = mutableListOf<DevicePackage>()
+        productList.add(DevicePackage(1, "Advance Balance", "*911#"))
+        return productList
+    }
+    fun balanceCheck() : List<DevicePackage>{
+        val productList = mutableListOf<DevicePackage>()
+        productList.add(DevicePackage(1, "Balance Check", "*222#"))
+        return productList
+    }
+    fun mbCheck() : List<DevicePackage>{
+        val productList = mutableListOf<DevicePackage>()
+        productList.add(DevicePackage(1, "Check MBs", "*102#"))
+        return productList
+    }
+    
+    fun emergencyNumbers(): List<DevicePackage> {
+        val productList = mutableListOf<DevicePackage>()
+        productList.add(DevicePackage(1, "🚓 Police", "15"))
+        productList.add(DevicePackage(2, "🚑 Rescue 1122", "1122"))
+        productList.add(DevicePackage(3, "🚒 Fire Brigade", "16"))
+        productList.add(DevicePackage(4, "🚑 Edhi Ambulance", "115"))
+        productList.add(DevicePackage(5, "🚑 Chhipa Ambulance", "1020"))
+        productList.add(DevicePackage(6, "🛣️ Motorway Police", "130"))
+        productList.add(DevicePackage(7, "⚡ WAPDA/ بجلی شکایت", "118"))
+        productList.add(DevicePackage(8, "📞 PTCL Complaint", "1218"))
+        productList.add(DevicePackage(9, "🆘 Disaster Management / NDMA", "1700"))
+        productList.add(DevicePackage(10, "👩 Women Helpline", "1099"))
+        productList.add(DevicePackage(11, "⚖️ Human Rights Helpline", "1099"))
+        productList.add(DevicePackage(12, "👶 Child Protection", "1121"))
+        productList.add(DevicePackage(13, "🛡️ FIA Helpline", "1991"))
+        productList.add(DevicePackage(14, "💻 Cyber Crime", "1991"))
+        productList.add(DevicePackage(15, "🛂 Passport Helpline", "051-111-344-777"))
+        productList.add(DevicePackage(16, "🚔 Anti-Narcotics Force", "1415"))
+        return productList
+    }
+
+    
     fun getOffers(packageType: Int): List<Package> = when (packageType) {
         1 -> callOffers
         2 -> smsOffers()
         3 -> internetOffers()
         4 -> cityOffers()
         else -> globalOffers()
+    }
+
+    fun quickTool(toolType: Int) : List<DevicePackage> = when (toolType){
+        1 -> advanceBalance()
+        2 -> balanceCheck()
+        3 -> mbCheck()
+        else -> emergencyNumbers()
+
     }
 }

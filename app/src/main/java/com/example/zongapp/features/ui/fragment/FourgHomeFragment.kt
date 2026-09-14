@@ -5,6 +5,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import com.example.zongapp.R
+import com.example.zongapp.data.utils.privacyPolicy
 import com.example.zongapp.data.utils.safeNavigate
 import com.example.zongapp.databinding.FragmentFourgHomeBinding
 import com.example.zongapp.features.ui.base.BaseFragment
@@ -25,7 +26,7 @@ class FourgHomeFragment : BaseFragment<FragmentFourgHomeBinding>() {
         binding.itemFourGOnly.tvSubtitle.text = getString(R.string.set_network_to_4g_only)
 
         binding.itemFourGOnly.root.setOnClickListener {
-            safeNavigate(R.id.signalStrengthFragment)
+            safeNavigate(R.id.fourGOnlyFragment)
         }
         binding.btnSimInfo.setOnClickListener {
             safeNavigate(R.id.simFeaturesFragment)
@@ -39,6 +40,10 @@ class FourgHomeFragment : BaseFragment<FragmentFourgHomeBinding>() {
         binding.btnDataUses.setOnClickListener {
             safeNavigate(R.id.dataUsageFragment)
         }
+        binding.btnHowToUse.setOnClickListener {
+            requireContext().privacyPolicy()
+        }
+
     }
 
 

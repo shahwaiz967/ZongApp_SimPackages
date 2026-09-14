@@ -65,6 +65,7 @@
 
 
     <com.airbnb.lottie.LottieAnimationView
+        android:layout_marginTop="@dimen/_20sdp"
         android:id="@+id/lottie_animation"
         android:layout_width="match_parent"
         app:lottie_colorFilter="@color/primaryColor"
@@ -93,7 +94,7 @@
         android:id="@+id/linear1"
         android:layout_marginHorizontal="@dimen/_20sdp"
         app:layout_constraintTop_toBottomOf="@id/lottie_animation"
-        android:layout_marginTop="@dimen/_20sdp"
+        android:layout_marginTop="@dimen/_30sdp"
         android:layout_width="match_parent"
         android:orientation="horizontal"
         android:layout_height="wrap_content"
@@ -104,6 +105,7 @@
             android:layout_height="wrap_content"
             android:src="@drawable/signal_bars_icon"/>
         <TextView
+            android:id="@+id/server_text"
             android:layout_marginStart="@dimen/_10sdp"
             android:textSize="@dimen/_15ssp"
             android:fontFamily="@font/segoe_semibold"
@@ -126,6 +128,7 @@
             android:layout_height="wrap_content"
             android:src="@drawable/ip_icon"/>
         <TextView
+            android:id="@+id/text_IP"
             android:layout_marginStart="@dimen/_10sdp"
             android:textSize="@dimen/_15ssp"
             android:fontFamily="@font/segoe_semibold"

@@ -22,14 +22,18 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="Helpline"/>
+
         <TextView
+            android:layout_marginEnd="@dimen/_5sdp"
             android:id="@+id/tv_Des"
-            app:layout_constraintTop_toBottomOf="@id/tv_Title"
-            app:layout_constraintStart_toStartOf="parent"
-            android:fontFamily="@font/segoe_regular"
-            android:layout_width="wrap_content"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:text="Call Customer Service"/>
+            android:fontFamily="@font/segoe_regular"
+            android:text="Get free MBs &amp; minutes if your SIM has been inactive for 30+ days."
+            app:layout_constraintEnd_toStartOf="@+id/cvCodeTop"
+            app:layout_constraintHorizontal_bias="0.0"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/tv_Title" />
 
         <com.google.android.material.card.MaterialCardView
             android:id="@+id/cvCodeTop"
@@ -55,7 +59,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/_15sdp"
             android:fontFamily="@font/segoe_bold"
-            android:paddingHorizontal="@dimen/_40sdp"
+            android:paddingHorizontal="@dimen/_30sdp"
             android:text="Dail"
             app:icon="@drawable/call_icon"
             app:layout_constraintBottom_toBottomOf="parent"

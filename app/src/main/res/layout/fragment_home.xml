@@ -124,16 +124,6 @@
                 android:layout_height="wrap_content"
                 android:layout_width="match_parent"/>
 
-            <com.example.zongapp.features.ui.views.HomeLinearTileButton
-                android:id="@+id/sim_code_item"
-                android:layout_marginTop="@dimen/_5sdp"
-                app:tile_BackColor="#FFF2F6"
-                app:linear_strokeColor="#FCE4EC"
-                app:linear_tile_title="@string/important_sim_codes"
-                app:linear_tile_icon="@drawable/sim_codes_icon"
-                app:linear_tile_des="@string/all_useful_ussd_codes_in_one_place"
-                android:layout_height="wrap_content"
-                android:layout_width="match_parent"/>
 
 
 
@@ -153,6 +143,7 @@
                 android:orientation="horizontal">
 
                 <LinearLayout
+                    android:id="@+id/advance_balance"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
@@ -161,7 +152,6 @@
                     android:padding="@dimen/_7sdp">
 
                     <FrameLayout
-                        android:id="@+id/arrowContainer"
                         android:layout_width="@dimen/_40sdp"
                         android:layout_height="@dimen/_40sdp"
                         android:background="@drawable/bg_arrow_container"
@@ -189,6 +179,7 @@
                 </LinearLayout>
 
                 <LinearLayout
+                    android:id="@+id/balance_check"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
@@ -223,6 +214,7 @@
                 </LinearLayout>
 
                 <LinearLayout
+                    android:id="@+id/mb_check"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
@@ -257,6 +249,7 @@
                 </LinearLayout>
 
                 <LinearLayout
+                    android:id="@+id/emergency_numbers"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
@@ -299,6 +292,7 @@
                 android:layout_height="wrap_content">
 
                 <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/save_balance"
                     android:layout_marginEnd="@dimen/_5sdp"
                     app:cardBackgroundColor="@color/white"
                     app:strokeWidth="@dimen/_1sdp"
@@ -351,6 +345,7 @@
                 </com.google.android.material.card.MaterialCardView>
 
                 <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/free_mb"
                     app:cardBackgroundColor="@color/white"
                     app:strokeWidth="@dimen/_1sdp"
                     app:strokeColor="@color/card_stroke_cokor"

@@ -39,6 +39,7 @@ class DevicePackageAdapter : ListAdapter<DevicePackage, DevicePackageAdapter.Vie
                     tvTitle.text = item.title
                     tvCodeTop.text = item.code
 
+
                     dialBtn.setOnClickListener { handleActivation(root.context, item.code) }
                     whatsAppBtn.setOnClickListener {
                         val intent = Intent(Intent.ACTION_SEND).apply {
