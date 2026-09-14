@@ -8,10 +8,10 @@
             <InsightsFilterSettings>
               <option name="connection">
                 <ConnectionSetting>
-                  <option name="appId" value="PLACEHOLDER" />
-                  <option name="mobileSdkAppId" value="" />
-                  <option name="projectId" value="" />
-                  <option name="projectNumber" value="" />
+                  <option name="appId" value="com.arsalhub.simpackages" />
+                  <option name="mobileSdkAppId" value="1:256340625987:android:3776ffc96dce028964a2f6" />
+                  <option name="projectId" value="zong-packages-85ea8" />
+                  <option name="projectNumber" value="256340625987" />
                 </ConnectionSetting>
               </option>
               <option name="signal" value="SIGNAL_UNSPECIFIED" />
