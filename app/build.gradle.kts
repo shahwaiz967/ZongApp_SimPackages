@@ -23,7 +23,7 @@ android {
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
-    base.archivesName.set("SIM Package Guide${defaultConfig.versionName}")
+    base.archivesName.set("Zong Packages Guide${defaultConfig.versionName}")
 
     buildTypes {
         release {
@@ -32,10 +32,41 @@ android {
             optimization {
                 enable = false
             }
+
+            buildConfigField("String", "app_id", "\"ca-app-pub-1405588070801503~6156618261\"")
+            buildConfigField("String", "banner_id", "\"ca-app-pub-1405588070801503/7260519209\"")
+            buildConfigField(
+                "String",
+                "inter_id",
+                "\"ca-app-pub-1405588070801503/2914080080\""
+            )
+            buildConfigField(
+                "String",
+                "advance_native_id",
+                "\"ca-app-pub-1405588070801503/8980794984\""
+            )
+            buildConfigField("String","app_open_id","\"ca-app-pub-1405588070801503/5344802304\"")
+
+
         }
         debug {
-            isMinifyEnabled = false
-            isShrinkResources = false
+            isMinifyEnabled = true
+            isShrinkResources = true
+
+            buildConfigField("String", "app_id", "\"ca-app-pub-3940256099942544~3347511713\"")
+            buildConfigField("String", "banner_id", "\"ca-app-pub-3940256099942544/9214589741\"")
+            buildConfigField(
+                "String",
+                "inter_id",
+                "\"ca-app-pub-3940256099942544/1033173712\""
+            )
+            buildConfigField(
+                "String",
+                "advance_native_id",
+                "\"ca-app-pub-3940256099942544/2247696110\""
+            )
+            buildConfigField("String","app_open_id","\"ca-app-pub-3940256099942544/9257395921\"")
+
         }
     }
     compileOptions {
@@ -80,4 +111,9 @@ dependencies {
     implementation("com.google.code.gson:gson:2.13.2")
 
     implementation ("com.airbnb.android:lottie:+")
+
+    implementation("com.google.android.libraries.ads.mobile.sdk:ads-mobile-sdk:1.2.1")
+    implementation("com.facebook.shimmer:shimmer:0.5.0")
+
+    implementation("androidx.lifecycle:lifecycle-process:2.10.0")
 }

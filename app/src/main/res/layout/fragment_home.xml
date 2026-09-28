@@ -7,8 +7,10 @@
     tools:context=".features.ui.fragment.HomeFragment">
 
     <ScrollView
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toTopOf="@id/bottom_banner"
         android:layout_width="match_parent"
-        android:layout_height="match_parent">
+        android:layout_height="0dp">
 
 
         <LinearLayout
@@ -123,6 +125,11 @@
                 app:linear_tile_des="@string/home_item_subtitle"
                 android:layout_height="wrap_content"
                 android:layout_width="match_parent"/>
+
+            <FrameLayout
+                android:id="@+id/layout_native_ad"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"/>
 
 
 
@@ -402,6 +409,12 @@
 
         </LinearLayout>
     </ScrollView>
+
+    <FrameLayout
+        app:layout_constraintBottom_toBottomOf="parent"
+        android:id="@+id/bottom_banner"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"/>
 
 
 </androidx.constraintlayout.widget.ConstraintLayout>

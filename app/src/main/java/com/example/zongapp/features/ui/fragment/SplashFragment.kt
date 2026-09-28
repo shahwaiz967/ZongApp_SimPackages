@@ -5,11 +5,14 @@ import android.os.Handler
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.lifecycle.lifecycleScope
 import androidx.navigation.NavOptions
 import com.example.zongapp.R
+import com.example.zongapp.data.utils.RemoteConfigHelper
 import com.example.zongapp.data.utils.safeNavigate
 import com.example.zongapp.databinding.FragmentSplashBinding
 import com.example.zongapp.features.ui.base.BaseFragment
+import kotlinx.coroutines.launch
 
 
 class SplashFragment : BaseFragment<FragmentSplashBinding>() {
@@ -27,6 +30,14 @@ class SplashFragment : BaseFragment<FragmentSplashBinding>() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         startAnimation()
+        lifecycleScope.launch {
+            RemoteConfigHelper.checkRemoteConfig(
+                onConfigLoaded = {
+                    startAnimation()
+                }
+            )
+        }
+
     }
 
     private fun startAnimation() {

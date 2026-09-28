@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">SIM Package Guide</string>
+    <string name="app_name">Zong Packages</string>
     <!-- TODO: Remove or change this placeholder text -->
     <string name="hello_blank_fragment">Hello blank fragment</string>
     <string name="z_packages"> <font color="#E6007E">Z...</font>Packages</string>

@@ -15,4 +15,13 @@
     <color name="lightPink">#99FFF0F5</color>
     <color name="card_stroke_color">#FCE7F3</color>
 
+    <color name="dark_gray">#9F9FA1</color>"
+    <color name="light_gray">#B3A9A9</color>"
+    <color name="item_language">#F4F4F4</color>
+    <color name="app_blue">#2D87E6</color>
+
+    <color name="adBackgroundColor">#F4F4F4</color>
+    <color name="shimmer_holder_color">#DBDBDB</color>
+    <color name="skip_btn">#DDDDDD</color>
+
 </resources>

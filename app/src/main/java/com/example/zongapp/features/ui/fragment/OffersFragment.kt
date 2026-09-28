@@ -8,7 +8,9 @@ import android.widget.TextView
 import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.example.zongapp.R
+import com.example.zongapp.data.ads.utils.bindNative
 import com.example.zongapp.data.utils.OffersPackages
+import com.example.zongapp.data.utils.RemoteConfigHelper
 import com.example.zongapp.databinding.FragmentCallOffersBinding
 import com.example.zongapp.features.adapter.CallOfferAdapters
 import com.example.zongapp.features.ui.base.BaseFragment
@@ -45,6 +47,11 @@ class OffersFragment : BaseFragment<FragmentCallOffersBinding>() {
         updateTabs(
             selectedTab = binding.tvDaily,
             allTabs = listOf(binding.tvDaily, binding.tv3Day, binding.tvWeekly, binding.tvMonthly)
+        )
+        bindNative(
+            RemoteConfigHelper.adIds.offerBannerAd,
+            false,
+            binding.bottomBanner
         )
     }
 

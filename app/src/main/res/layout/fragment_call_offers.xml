@@ -88,5 +88,10 @@
         android:padding="@dimen/_10sdp"
         tools:listitem="@layout/item_call_offers" />
 
+    <FrameLayout
+        android:id="@+id/bottom_banner"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"/>
+
 
 </com.example.zongapp.features.ui.views.TitleLayout>

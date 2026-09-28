@@ -13,7 +13,8 @@ data class Package(
     val activate: String? = null,
     val deactivate: String? = null,
     val status: String? = null,
-    val desc: String? = null
+    val desc: String? = null,
+    val isAd: Boolean = false
 ) {
     constructor(
         id: Int,
@@ -41,7 +42,7 @@ data class Package(
         activate = activate,
         deactivate = deactivate,
         status = status,
-        desc = desc
+        desc = desc,
+        isAd = false
     )
 }
-
