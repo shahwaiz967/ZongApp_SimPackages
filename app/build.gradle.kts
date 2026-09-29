@@ -18,8 +18,8 @@ android {
         applicationId = "com.arsalhub.simpackages"
         minSdk = 24
         targetSdk = 36
-        versionCode = 3
-        versionName = "3.0"
+        versionCode = 4
+        versionName = "4.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -29,9 +29,6 @@ android {
         release {
             isMinifyEnabled = true
             isShrinkResources = true
-            optimization {
-                enable = false
-            }
 
             buildConfigField("String", "app_id", "\"ca-app-pub-1405588070801503~6156618261\"")
             buildConfigField("String", "banner_id", "\"ca-app-pub-1405588070801503/7260519209\"")
@@ -50,8 +47,8 @@ android {
 
         }
         debug {
-            isMinifyEnabled = false
-            isShrinkResources = false
+            isMinifyEnabled = true
+            isShrinkResources = true
 
             buildConfigField("String", "app_id", "\"ca-app-pub-3940256099942544~3347511713\"")
             buildConfigField("String", "banner_id", "\"ca-app-pub-3940256099942544/9214589741\"")
@@ -107,6 +104,8 @@ dependencies {
 
     implementation(libs.hilt.android)
     ksp(libs.hilt.compiler)
+    implementation("androidx.work:work-runtime-ktx:2.9.0")
+
 
     implementation("com.google.code.gson:gson:2.13.2")
 
