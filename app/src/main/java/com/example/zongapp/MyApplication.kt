@@ -3,6 +3,8 @@ package com.example.zongapp
 import android.app.Application
 import com.example.zongapp.data.ads.CodecxAd
 import com.example.zongapp.data.ads.CodecxAdsConfig
+import com.example.zongapp.data.ads.openAd.OpenAdConfig
+import com.example.zongapp.data.ads.openAd.OpenApp
 import com.example.zongapp.data.di.appModule
 import com.example.zongapp.data.utils.RemoteConfigHelper
 import dagger.hilt.android.HiltAndroidApp
@@ -21,6 +23,8 @@ class MyApplication : Application() {
             modules(appModule)
         }
         RemoteConfigHelper.init(this)
+        OpenAdConfig.enableResumeAd()
+        OpenApp(this)
         CoroutineScope(Dispatchers.Main).launch {
             CodecxAd.initAds(
                 CodecxAdsConfig.Builder()
@@ -29,5 +33,7 @@ class MyApplication : Application() {
                 this@MyApplication
             )
         }
+
+
     }
 }

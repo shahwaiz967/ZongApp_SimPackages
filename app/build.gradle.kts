@@ -50,8 +50,8 @@ android {
 
         }
         debug {
-            isMinifyEnabled = true
-            isShrinkResources = true
+            isMinifyEnabled = false
+            isShrinkResources = false
 
             buildConfigField("String", "app_id", "\"ca-app-pub-3940256099942544~3347511713\"")
             buildConfigField("String", "banner_id", "\"ca-app-pub-3940256099942544/9214589741\"")

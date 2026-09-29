@@ -82,6 +82,9 @@ object RemoteConfigHelper {
 
     fun getDefaultAdIds(): RemoteAdsConfig {
         return RemoteAdsConfig(
+
+            resumeAppOpen = AdItem(BuildConfig.app_open_id,true,OPEN_AD_TYPE),
+
             splashInter = AdItem(BuildConfig.inter_id,true,INTER_AD_TYPE),
 
             homeNative = AdItem(BuildConfig.advance_native_id,true,NATIVE_AD_TYPE),
