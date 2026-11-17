@@ -1,32 +1,13 @@
 {
   "project_info": {
-    "project_number": "256340625987",
-    "project_id": "zong-packages-85ea8",
-    "storage_bucket": "zong-packages-85ea8.firebasestorage.app"
+    "project_number": "893478850043",
+    "project_id": "zong-packages-arsal-hub",
+    "storage_bucket": "zong-packages-arsal-hub.firebasestorage.app"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:256340625987:android:35789ab973eb574164a2f6",
-        "android_client_info": {
-          "package_name": "com.appyeditors.smartbundle"
-        }
-      },
-      "oauth_client": [],
-      "api_key": [
-        {
-          "current_key": "AIzaSyCP1ZTch6nB_iRVAjeFpVX4IvgKAQThmz8"
-        }
-      ],
-      "services": {
-        "appinvite_service": {
-          "other_platform_oauth_client": []
-        }
-      }
-    },
-    {
-      "client_info": {
-        "mobilesdk_app_id": "1:256340625987:android:3776ffc96dce028964a2f6",
+        "mobilesdk_app_id": "1:893478850043:android:727b9d15a732628bed4f5e",
         "android_client_info": {
           "package_name": "com.arsalhub.simpackages"
         }
@@ -34,7 +15,7 @@
       "oauth_client": [],
       "api_key": [
         {
-          "current_key": "AIzaSyCP1ZTch6nB_iRVAjeFpVX4IvgKAQThmz8"
+          "current_key": "AIzaSyDIct-C3H0PCZxVxRaUdpF-hkaeCtE2mk0"
         }
       ],
       "services": {
