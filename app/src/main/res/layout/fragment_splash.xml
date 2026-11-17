@@ -159,7 +159,6 @@
             android:progressDrawable="@drawable/progress_background"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:progress="35"
             app:indicatorColor="@color/primaryColor"
             app:trackColor="#FDF2F7"
             app:trackThickness="@dimen/_8sdp"

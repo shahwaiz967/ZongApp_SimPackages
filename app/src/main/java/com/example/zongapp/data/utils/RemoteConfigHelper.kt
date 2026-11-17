@@ -58,7 +58,8 @@ object RemoteConfigHelper {
                 mFirebaseRemoteConfig.fetchAndActivate().await()
             }
         }.onSuccess {
-            val key = if (BuildConfig.DEBUG) "aps_config_test" else "ads_config"
+            val key =
+                if (BuildConfig.DEBUG) "ads_config_test_${BuildConfig.VERSION_CODE}" else "ads_config_${BuildConfig.VERSION_CODE}"
             val json = mFirebaseRemoteConfig.getString(key)
 
             Log.d(TAG, "checkRemoteConfig: Fetched JSON: $json")
@@ -83,22 +84,22 @@ object RemoteConfigHelper {
     fun getDefaultAdIds(): RemoteAdsConfig {
         return RemoteAdsConfig(
 
-            resumeAppOpen = AdItem(BuildConfig.app_open_id,true,OPEN_AD_TYPE),
+            resumeAppOpen = AdItem(BuildConfig.app_open_id, true, OPEN_AD_TYPE),
 
-            splashInter = AdItem(BuildConfig.inter_id,true,INTER_AD_TYPE),
+            splashInter = AdItem(BuildConfig.inter_id, true, INTER_AD_TYPE),
 
-            homeNative = AdItem(BuildConfig.advance_native_id,true,NATIVE_AD_TYPE),
-            homeBanner = AdItem(BuildConfig.banner_id,true,COLLAPSIBLE_AD_TYPE),
+            homeNative = AdItem(BuildConfig.advance_native_id, true, NATIVE_AD_TYPE),
+            homeBanner = AdItem(BuildConfig.banner_id, true, COLLAPSIBLE_AD_TYPE),
 
             frequencyNative = 2,
-            frequencyNativeAd = AdItem(BuildConfig.advance_native_id,true,NATIVE_AD_TYPE),
+            frequencyNativeAd = AdItem(BuildConfig.advance_native_id, true, NATIVE_AD_TYPE),
 
-            offerBannerAd = AdItem(BuildConfig.banner_id,true,COLLAPSIBLE_AD_TYPE),
+            offerBannerAd = AdItem(BuildConfig.banner_id, true, COLLAPSIBLE_AD_TYPE),
 
             frequencyInterAd = 3, homeFirstClickInter = true,
-            interstitialAd = AdItem(BuildConfig.inter_id,true,INTER_AD_TYPE)
+            interstitialAd = AdItem(BuildConfig.inter_id, true, INTER_AD_TYPE)
 
 
-            )
+        )
     }
 }

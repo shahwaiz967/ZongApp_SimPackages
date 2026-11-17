@@ -8,6 +8,8 @@ import android.view.ViewGroup
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.NavOptions
 import com.example.zongapp.R
+import com.example.zongapp.data.ads.googleads.InterstitialAdHelper
+import com.example.zongapp.data.ads.utils.showInter
 import com.example.zongapp.data.utils.RemoteConfigHelper
 import com.example.zongapp.data.utils.safeNavigate
 import com.example.zongapp.databinding.FragmentSplashBinding
@@ -18,6 +20,7 @@ import kotlinx.coroutines.launch
 class SplashFragment : BaseFragment<FragmentSplashBinding>() {
     private var progress = 0
     private var progressComplete = false
+    private val interstitialHelper = InterstitialAdHelper.InterstitialHelper()
 
     override fun binLayout(
         inflater: LayoutInflater,
@@ -29,7 +32,6 @@ class SplashFragment : BaseFragment<FragmentSplashBinding>() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        startAnimation()
         lifecycleScope.launch {
             RemoteConfigHelper.checkRemoteConfig(
                 onConfigLoaded = {
@@ -54,15 +56,35 @@ class SplashFragment : BaseFragment<FragmentSplashBinding>() {
 
                 } else {
                     progressComplete = true
-                    safeNavigate(R.id.homeFragment, navOptions = NavOptions.Builder().apply {
+                    /*safeNavigate(R.id.homeFragment, navOptions = NavOptions.Builder().apply {
                         setPopUpTo(R.id.splashFragment, inclusive = true)
-                    }.build())
+                    }.build())*/
+                    showAd()
                 }
             }
 
         }
 
         handler.post(progressRunnable)
+    }
+
+    private fun showAd(){
+        showInter(
+            interstitialHelper,
+            RemoteConfigHelper.adIds.splashInter.adId,
+            RemoteConfigHelper.adIds.splashInter.isAdEnable,
+            {
+                moveToNext()
+            },
+            {
+                moveToNext()
+            }
+        )
+    }
+    private fun moveToNext(){
+        safeNavigate(R.id.homeFragment, navOptions = NavOptions.Builder().apply {
+            setPopUpTo(R.id.splashFragment, inclusive = true)
+        }.build())
     }
 
 }

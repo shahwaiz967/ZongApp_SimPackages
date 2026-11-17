@@ -18,8 +18,8 @@ android {
         applicationId = "com.arsalhub.simpackages"
         minSdk = 24
         targetSdk = 36
-        versionCode = 4
-        versionName = "4.0"
+        versionCode = 5
+        versionName = "5.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -30,19 +30,19 @@ android {
             isMinifyEnabled = true
             isShrinkResources = true
 
-            buildConfigField("String", "app_id", "\"ca-app-pub-1405588070801503~6156618261\"")
-            buildConfigField("String", "banner_id", "\"ca-app-pub-1405588070801503/7260519209\"")
+            buildConfigField("String", "app_id", "\"ca-app-pub-7619326555341870~6995816355\"")
+            buildConfigField("String", "banner_id", "\"ca-app-pub-7619326555341870/4369653014\"")
             buildConfigField(
                 "String",
                 "inter_id",
-                "\"ca-app-pub-1405588070801503/2914080080\""
+                "\"ca-app-pub-7619326555341870/8109587471\""
             )
             buildConfigField(
                 "String",
                 "advance_native_id",
-                "\"ca-app-pub-1405588070801503/8980794984\""
+                "\"ca-app-pub-7619326555341870/4170342466\""
             )
-            buildConfigField("String","app_open_id","\"ca-app-pub-1405588070801503/5344802304\"")
+            buildConfigField("String","app_open_id","\"ca-app-pub-7619326555341870/4848999313\"")
 
 
         }
